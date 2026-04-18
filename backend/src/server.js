@@ -34,9 +34,8 @@ app.get('/health', (req, res) => {
     });
 });
 
-// ─── Routes (add as you build) ─────────────────────────
-// app.use('/api/chat', require('./routes/chat.routes'));
-// app.use('/api/research', require('./routes/research.routes'));
+// ─── Routes ────────────────────────────────────────────
+app.use('/api/chat', require('./routes/chat.routes'));
 
 // ─── 404 Handler ──────────────────────────────────────
 app.use((req, res) => {
