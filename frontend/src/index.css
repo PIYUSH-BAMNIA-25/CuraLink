@@ -1,3 +1,173 @@
+/* ─── Google Fonts ────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+/* ─── Tailwind Layers ────────────────────────────────── */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ─── CSS Custom Properties ──────────────────────────── */
+:root {
+    --bg-primary: #0F1117;
+    --bg-secondary: #161B27;
+    --bg-tertiary: #1E2535;
+    --accent-primary: #C8A96E;
+    --accent-secondary: #8B7355;
+    --accent-glow: rgba(200, 169, 110, 0.13);
+    --text-primary: #E8E0D0;
+    --text-secondary: #9A8F7E;
+    --text-muted: #5A5248;
+    --border-color: #2A2420;
+    --pubmed-tag: #2D4A3E;
+    --pubmed-text: #6BCB8B;
+    --openalex-tag: #2A3A5C;
+    --openalex-text: #7BA8E8;
+    --trial-tag: #4A2D3A;
+    --trial-text: #E8849A;
+    --success: #6BCB8B;
+    --error: #E8566A;
+    --warning: #C8A96E;
+}
+
+/* ─── Base Styles ────────────────────────────────────── */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: 'DM Sans', system-ui, sans-serif;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Subtle noise texture */
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        opacity: 0.025;
+        pointer-events: none;
+        z-index: 9999;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+        background-color: rgba(200, 169, 110, 0.3);
+        color: var(--text-primary);
+    }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-secondary);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-primary);
+}
+
+/* ─── Prose Overrides (react-markdown) ───────────────── */
+@layer components {
+    .prose-curalink {
+        @apply text-warm leading-relaxed;
+    }
+
+    .prose-curalink h1,
+    .prose-curalink h2,
+    .prose-curalink h3 {
+        @apply font-display text-warm font-bold mt-4 mb-2;
+    }
+
+    .prose-curalink h1 {
+        @apply text-xl;
+    }
+
+    .prose-curalink h2 {
+        @apply text-lg;
+    }
+
+    .prose-curalink h3 {
+        @apply text-base;
+    }
+
+    .prose-curalink p {
+        @apply mb-3 text-sm leading-relaxed;
+        color: var(--text-secondary);
+    }
+
+    .prose-curalink strong {
+        @apply font-semibold;
+        color: var(--text-primary);
+    }
+
+    .prose-curalink em {
+        color: var(--accent-primary);
+        font-style: italic;
+    }
+
+    .prose-curalink ul,
+    .prose-curalink ol {
+        @apply ml-4 mb-3 space-y-1 text-sm;
+        color: var(--text-secondary);
+    }
+
+    .prose-curalink li::marker {
+        color: var(--accent-primary);
+    }
+
+    .prose-curalink a {
+        color: var(--accent-primary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .prose-curalink a:hover {
+        color: var(--text-primary);
+    }
+
+    .prose-curalink code {
+        @apply font-mono text-xs px-1.5 py-0.5 rounded;
+        background: var(--bg-tertiary);
+        color: var(--accent-primary);
+    }
+
+    .prose-curalink blockquote {
+        @apply border-l-2 pl-4 my-3 italic text-sm;
+        border-color: var(--accent-primary);
+        color: var(--text-secondary);
+    }
+
+    .prose-curalink hr {
+        border-color: var(--border-color);
+        @apply my-4;
+    }
+}
+
+/* ─── Gold Shimmer ───────────────────────────────────── */
+@layer utilities {
+    .gold-shimmer {
+        background: linear-gradient(90deg,
+                var(--accent-secondary) 0%,
+                var(--accent-primary) 50%,
+                var(--accent-secondary) 100%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 3s linear infinite;
+    }
+}
