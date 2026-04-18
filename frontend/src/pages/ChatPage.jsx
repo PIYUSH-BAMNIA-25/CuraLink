@@ -1,105 +1,147 @@
 /**
  * CuraLink — ChatPage
- * Main page: sidebar + header + message feed + input.
+ * Main page: sidebar + header + message feed + input + welcome screen.
  */
-import { useEffect, useRef, useCallback } from 'react';
-import { Sparkles, FlaskConical, Microscope, HeartPulse } from 'lucide-react';
-import Sidebar from '../components/layout/Sidebar';
-import ChatHeader from '../components/layout/ChatHeader';
-import MessageBubble, { TypingIndicator } from '../components/chat/MessageBubble';
-import ChatInput from '../components/chat/ChatInput';
-import useChat from '../hooks/useChat';
-import { useChatContext } from '../context/ChatContext';
+import { useEffect, useRef, useCallback } from 'react'
+import { Trash2 } from 'lucide-react'
+import Sidebar from '../components/layout/Sidebar'
+import MessageBubble from '../components/chat/MessageBubble'
+import TypingIndicator from '../components/chat/TypingIndicator'
+import ChatInput from '../components/chat/ChatInput'
+import useChat from '../hooks/useChat'
+import { useChatContext } from '../context/ChatContext'
 
 const EXAMPLE_QUERIES = [
-    { text: "Latest treatments for Parkinson's", disease: 'parkinson', intent: 'treatment', icon: Sparkles },
-    { text: 'Clinical trials for diabetes type 2', disease: 'diabetes', intent: 'clinical trials', icon: FlaskConical },
-    { text: "Recent Alzheimer's research", disease: 'alzheimer', intent: 'recent research', icon: Microscope },
-    { text: 'Heart disease prevention studies', disease: 'heart disease', intent: 'prevention', icon: HeartPulse },
-];
+    { label: "Latest Parkinson's treatments", disease: 'parkinson', intent: 'treatment options' },
+    { label: 'Clinical trials for diabetes', disease: 'diabetes', intent: 'clinical trials' },
+    { label: "Recent Alzheimer's research", disease: 'alzheimer', intent: 'recent research' },
+    { label: 'Heart disease prevention', disease: 'heart disease', intent: 'prevention' },
+]
 
 export default function ChatPage() {
     const {
         messages, isLoading, sessionId, context,
         sendMessage, clearHistory, startNewSession, loadHistory,
-    } = useChat();
+    } = useChat()
 
-    const { activeSessionId, upsertSession, setActiveSession } = useChatContext();
-    const bottomRef = useRef(null);
-    const feedRef = useRef(null);
+    const { activeSessionId, upsertSession, setActiveSession } = useChatContext()
+    const bottomRef = useRef(null)
 
     // Auto-scroll on new messages
     useEffect(() => {
-        bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages, isLoading]);
+        bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    }, [messages, isLoading])
 
-    // Reload messages when activeSessionId changes (sidebar click)
+    // Reload messages when sidebar session changes
     useEffect(() => {
         if (activeSessionId && activeSessionId !== sessionId) {
-            loadHistory(activeSessionId);
+            loadHistory(activeSessionId)
         }
-    }, [activeSessionId]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [activeSessionId]) // eslint-disable-line react-hooks/exhaustive-deps
 
-    // Track last expanded query for header
-    const lastAssistant = [...messages].reverse().find((m) => m.role === 'assistant');
-    const queryExpanded = lastAssistant?.queryExpanded || '';
+    // Last expanded query for header
+    const lastAssistant = [...messages].reverse().find((m) => m.role === 'assistant')
+    const queryExpanded = lastAssistant?.queryExpanded || ''
 
-    // Handle message send
     const handleSend = useCallback((message, disease, intent, location) => {
-        sendMessage(message, disease, intent, location);
-        // Update sidebar session
-        const title = disease || message.substring(0, 35);
-        upsertSession(sessionId, title, message);
-        setActiveSession(sessionId);
-    }, [sendMessage, sessionId, upsertSession, setActiveSession]);
+        sendMessage(message, disease, intent, location)
+        const title = disease || message.substring(0, 35)
+        upsertSession(sessionId, title, message)
+        setActiveSession(sessionId)
+    }, [sendMessage, sessionId, upsertSession, setActiveSession])
 
-    // Handle example query click
-    const handleExample = useCallback((example) => {
-        handleSend(example.text, example.disease, example.intent, '');
-    }, [handleSend]);
+    const handleExampleQuery = useCallback((label, disease, intent) => {
+        handleSend(label, disease, intent, '')
+    }, [handleSend])
 
-    // Handle session switch
     const handleSelectSession = useCallback((sid) => {
-        if (sid !== sessionId) {
-            setActiveSession(sid);
-        }
-    }, [sessionId, setActiveSession]);
+        if (sid !== sessionId) setActiveSession(sid)
+    }, [sessionId, setActiveSession])
 
-    // Handle new session
     const handleNewSession = useCallback(() => {
-        startNewSession();
-    }, [startNewSession]);
+        startNewSession()
+    }, [startNewSession])
 
-    const isEmpty = messages.length === 0;
+    const isEmpty = messages.length === 0
 
     return (
-        <div className="flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
-            {/* ─── Sidebar ──────────────────────────────────── */}
+        <div className="flex h-screen overflow-hidden bg-bg-primary">
+            {/* Sidebar */}
             <Sidebar
                 onSelectSession={handleSelectSession}
                 onNewSession={handleNewSession}
                 activeSessionId={sessionId}
             />
 
-            {/* ─── Main Area ────────────────────────────────── */}
+            {/* Main Area */}
             <main className="flex-1 flex flex-col min-w-0 h-screen">
-                <ChatHeader
-                    context={context}
-                    queryExpanded={queryExpanded}
-                    onClearHistory={clearHistory}
-                    isConnected={true}
-                />
+                {/* Header */}
+                <header className="sticky top-0 z-10 flex items-center justify-between px-6 h-[60px] min-h-[60px] border-b border-border-warm bg-bg-primary/85 backdrop-blur-md">
+                    <div className="flex items-center gap-2">
+                        {context?.disease && (
+                            <span className="text-xs font-medium px-3 py-1 rounded-full bg-accent-glow text-accent border border-accent-dim">
+                                {context.disease}
+                            </span>
+                        )}
+                        {queryExpanded && (
+                            <span className="text-[11px] text-text-faint hidden lg:block max-w-[250px] truncate">
+                                Query: {queryExpanded}
+                            </span>
+                        )}
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <button
+                            onClick={clearHistory}
+                            className="p-2 rounded-lg text-text-faint hover:text-error-red hover:bg-bg-tertiary transition-colors duration-200"
+                            title="Clear conversation"
+                        >
+                            <Trash2 size={16} />
+                        </button>
+                        <div className="flex items-center gap-1.5">
+                            <div className="w-2 h-2 rounded-full bg-pubmed-fg" />
+                            <span className="text-[10px] text-text-faint">Connected</span>
+                        </div>
+                    </div>
+                </header>
 
-                {/* ─── Message Feed / Welcome ─────────────────── */}
-                <div ref={feedRef} className="flex-1 overflow-y-auto">
+                {/* Message Feed / Welcome */}
+                <div className="flex-1 overflow-y-auto">
                     {isEmpty ? (
-                        <WelcomeScreen onExample={handleExample} />
+                        <div className="flex flex-col items-center justify-center h-full text-center px-8 animate-fade-up">
+                            {/* Monogram */}
+                            <div className="w-16 h-16 rounded-2xl bg-bg-secondary border border-border-warm flex items-center justify-center mb-6 shadow-gold">
+                                <span className="font-display text-3xl text-accent font-bold">C</span>
+                            </div>
+
+                            <h1 className="font-display text-2xl text-text-warm font-semibold mb-2">
+                                Your Medical Research Companion
+                            </h1>
+                            <p className="font-body text-text-muted text-sm mb-10 max-w-sm leading-relaxed">
+                                Ask about any disease, treatment, or clinical research. CuraLink searches thousands of
+                                peer-reviewed publications and active clinical trials to bring you structured, source-backed answers.
+                            </p>
+
+                            {/* Example chips */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-lg">
+                                {EXAMPLE_QUERIES.map((q) => (
+                                    <button
+                                        key={q.label}
+                                        onClick={() => handleExampleQuery(q.label, q.disease, q.intent)}
+                                        className="text-left p-4 bg-bg-secondary border border-border-warm rounded-xl hover:border-accent-dim hover:bg-bg-tertiary transition-all duration-200 group"
+                                    >
+                                        <p className="font-body text-text-muted text-[12px] group-hover:text-text-warm transition-colors leading-snug">
+                                            {q.label}
+                                        </p>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
                     ) : (
                         <div className="max-w-[800px] mx-auto px-4 md:px-6 py-6 space-y-6">
                             {messages.map((msg, i) => (
                                 <div key={i}>
                                     {i > 0 && messages[i - 1]?.role !== msg.role && (
-                                        <hr className="my-4 border-0 h-px" style={{ backgroundColor: 'var(--border-color)' }} />
+                                        <hr className="my-4 border-0 h-px bg-border-warm" />
                                     )}
                                     <MessageBubble message={msg} />
                                 </div>
@@ -107,7 +149,7 @@ export default function ChatPage() {
 
                             {isLoading && (
                                 <div>
-                                    <hr className="my-4 border-0 h-px" style={{ backgroundColor: 'var(--border-color)' }} />
+                                    <hr className="my-4 border-0 h-px bg-border-warm" />
                                     <TypingIndicator />
                                 </div>
                             )}
@@ -117,56 +159,9 @@ export default function ChatPage() {
                     )}
                 </div>
 
-                {/* ─── Input ──────────────────────────────────── */}
+                {/* Input */}
                 <ChatInput onSend={handleSend} isLoading={isLoading} context={context} />
             </main>
         </div>
-    );
-}
-
-/* ─── Welcome Screen ─────────────────────────────────── */
-function WelcomeScreen({ onExample }) {
-    return (
-        <div className="flex-1 flex items-center justify-center px-4 py-16">
-            <div className="text-center max-w-lg animate-fade-in">
-                {/* Monogram */}
-                <div
-                    className="w-20 h-20 rounded-2xl mx-auto mb-6 flex items-center justify-center font-display text-3xl font-bold"
-                    style={{ backgroundColor: 'var(--accent-glow)', color: 'var(--accent-primary)', border: '1px solid var(--accent-secondary)' }}
-                >
-                    C
-                </div>
-
-                <h2 className="font-display text-[28px] font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-                    Your Medical Research Companion
-                </h2>
-                <p className="text-sm mb-8 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    Search thousands of publications and clinical trials.
-                    Get AI-synthesized, evidence-based answers to your medical questions.
-                </p>
-
-                {/* Example queries */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {EXAMPLE_QUERIES.map((ex, i) => {
-                        const Icon = ex.icon;
-                        return (
-                            <button
-                                key={i}
-                                onClick={() => onExample(ex)}
-                                className="group flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all duration-200 hover:-translate-y-0.5"
-                                style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
-                                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-secondary)'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; }}
-                            >
-                                <Icon size={18} style={{ color: 'var(--accent-primary)' }} className="shrink-0" />
-                                <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-                                    {ex.text}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
-            </div>
-        </div>
-    );
+    )
 }

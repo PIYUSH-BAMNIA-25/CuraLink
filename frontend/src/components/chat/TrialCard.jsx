@@ -1,83 +1,65 @@
-/**
- * CuraLink — TrialCard
- * Clinical trial card with status badge, location, contact, and collapsible eligibility.
- */
-import { useState } from 'react';
-import { MapPin, Mail, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
+import { useState } from 'react'
+import { MapPin, Mail, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 
-const STATUS_STYLES = {
-    RECRUITING: { color: 'var(--success)', label: 'Recruiting', pulse: true },
-    ACTIVE_NOT_RECRUITING: { color: 'var(--openalex-text)', label: 'Active', pulse: false },
-    COMPLETED: { color: 'var(--text-muted)', label: 'Completed', pulse: false },
-};
+const STATUS_CONFIG = {
+    RECRUITING: { dot: 'bg-pubmed-fg animate-pulse-dot', label: 'Recruiting', color: 'text-pubmed-fg' },
+    ACTIVE_NOT_RECRUITING: { dot: 'bg-openalex-fg', label: 'Active', color: 'text-openalex-fg' },
+    COMPLETED: { dot: 'bg-text-faint', label: 'Completed', color: 'text-text-faint' },
+    default: { dot: 'bg-accent', label: 'Unknown', color: 'text-accent' },
+}
 
 export default function TrialCard({ trial }) {
-    const [showEligibility, setShowEligibility] = useState(false);
-
-    if (!trial) return null;
-    const status = STATUS_STYLES[trial.status] || STATUS_STYLES.COMPLETED;
+    const [expanded, setExpanded] = useState(false)
+    if (!trial) return null
+    const cfg = STATUS_CONFIG[trial.status] || STATUS_CONFIG.default
 
     return (
-        <div
-            className="group flex gap-0 rounded-lg overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover"
-            style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
-        >
-            {/* Left burgundy bar */}
-            <div className="w-1 min-w-[4px] shrink-0" style={{ backgroundColor: 'var(--trial-text)' }} />
+        <div className="relative flex gap-0 bg-bg-secondary border border-border-warm rounded-lg overflow-hidden card-hover mb-3 animate-fade-up">
+            {/* Rose left bar */}
+            <div className="w-1 flex-shrink-0 bg-trial-fg" />
 
-            <div className="flex-1 p-4 min-w-0">
-                {/* Status badge */}
+            <div className="flex-1 p-4">
+                {/* Status row */}
                 <div className="flex items-center gap-2 mb-2">
-                    <div className="flex items-center gap-1.5">
-                        <div
-                            className={`w-2 h-2 rounded-full ${status.pulse ? 'animate-pulse-gold' : ''}`}
-                            style={{ backgroundColor: status.color }}
-                        />
-                        <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: status.color }}>
-                            {status.label}
-                        </span>
-                    </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--trial-tag)', color: 'var(--trial-text)' }}>
-                        Clinical Trial
+                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${cfg.dot}`} />
+                    <span className={`text-[10px] font-body font-semibold tracking-widest uppercase ${cfg.color}`}>
+                        {cfg.label}
                     </span>
                 </div>
 
                 {/* Title */}
-                <h4 className="font-display text-[15px] font-bold leading-snug line-clamp-2 mb-2"
-                    style={{ color: 'var(--text-primary)' }}>
+                <h4 className="font-display text-[13px] font-semibold text-text-warm leading-snug mb-3 line-clamp-2">
                     {trial.title}
                 </h4>
 
-                {/* Location */}
-                {trial.location && trial.location !== 'Location not specified' && (
-                    <div className="flex items-center gap-1.5 mb-1.5">
-                        <MapPin size={12} style={{ color: 'var(--text-muted)' }} />
-                        <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>{trial.location}</span>
-                    </div>
-                )}
+                {/* Meta */}
+                <div className="space-y-1.5 mb-3">
+                    {trial.location && trial.location !== 'Location not specified' && (
+                        <div className="flex items-start gap-2 text-text-muted text-[11px] font-body">
+                            <MapPin size={11} className="flex-shrink-0 mt-0.5 text-accent-dim" />
+                            <span>{trial.location}</span>
+                        </div>
+                    )}
+                    {trial.contact && trial.contact !== 'Contact not available' && (
+                        <div className="flex items-start gap-2 text-text-muted text-[11px] font-body">
+                            <Mail size={11} className="flex-shrink-0 mt-0.5 text-accent-dim" />
+                            <span className="break-all">{trial.contact}</span>
+                        </div>
+                    )}
+                </div>
 
-                {/* Contact */}
-                {trial.contact && trial.contact !== 'Contact not available' && (
-                    <div className="flex items-center gap-1.5 mb-2">
-                        <Mail size={12} style={{ color: 'var(--text-muted)' }} />
-                        <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>{trial.contact}</span>
-                    </div>
-                )}
-
-                {/* Eligibility (collapsible) */}
+                {/* Eligibility toggle */}
                 {trial.eligibility && trial.eligibility !== 'Not specified' && (
                     <div className="mb-3">
                         <button
-                            onClick={() => setShowEligibility(!showEligibility)}
-                            className="flex items-center gap-1 text-xs font-medium transition-colors duration-200"
-                            style={{ color: 'var(--text-muted)' }}
+                            onClick={() => setExpanded(e => !e)}
+                            className="flex items-center gap-1 text-accent text-[11px] font-body font-medium hover:underline"
                         >
-                            {showEligibility ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                            Eligibility Criteria
+                            {expanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                            {expanded ? 'Hide' : 'Show'} eligibility criteria
                         </button>
-                        {showEligibility && (
-                            <p className="mt-2 text-xs leading-relaxed whitespace-pre-line animate-fade-in"
-                                style={{ color: 'var(--text-secondary)', paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)' }}>
+                        {expanded && (
+                            <p className="mt-2 text-text-muted text-[11px] font-body leading-relaxed bg-bg-tertiary p-3 rounded border border-border-warm line-clamp-6 animate-fade-up">
                                 {trial.eligibility}
                             </p>
                         )}
@@ -90,15 +72,12 @@ export default function TrialCard({ trial }) {
                         href={trial.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-200"
-                        style={{ color: 'var(--accent-primary)' }}
-                        onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-primary)'; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--accent-primary)'; }}
+                        className="inline-flex items-center gap-1 text-trial-fg text-[11px] font-body font-medium hover:underline"
                     >
-                        View Trial <ExternalLink size={12} />
+                        View Trial <ExternalLink size={11} />
                     </a>
                 )}
             </div>
         </div>
-    );
+    )
 }

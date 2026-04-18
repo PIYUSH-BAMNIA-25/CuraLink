@@ -1,80 +1,57 @@
-/**
- * CuraLink — ResearchCard
- * Displays a publication like a journal entry — not a dashboard tile.
- */
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react'
 
 const SOURCE_STYLES = {
-    PubMed: { bar: 'var(--pubmed-text)', bg: 'var(--pubmed-tag)', text: 'var(--pubmed-text)' },
-    OpenAlex: { bar: 'var(--openalex-text)', bg: 'var(--openalex-tag)', text: 'var(--openalex-text)' },
-};
+    PubMed: { bar: '#6BCB8B', badge: 'bg-pubmed-bg text-pubmed-fg' },
+    OpenAlex: { bar: '#7BA8E8', badge: 'bg-openalex-bg text-openalex-fg' },
+    default: { bar: '#C8A96E', badge: 'bg-accent-glow text-accent' },
+}
 
-export default function ResearchCard({ publication }) {
-    const p = publication;
-    if (!p) return null;
-
-    const style = SOURCE_STYLES[p.source] || SOURCE_STYLES.OpenAlex;
-    const authors = formatAuthors(p.authors);
+export default function ResearchCard({ pub }) {
+    if (!pub) return null
+    const style = SOURCE_STYLES[pub.source] || SOURCE_STYLES.default
+    const authors = Array.isArray(pub.authors)
+        ? pub.authors.slice(0, 2).join(', ') + (pub.authors.length > 2 ? ' et al.' : '')
+        : pub.authors || 'Unknown authors'
 
     return (
-        <div
-            className="group flex gap-0 rounded-lg overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover cursor-default"
-            style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
-        >
-            {/* Left color bar */}
-            <div className="w-1 min-w-[4px] shrink-0" style={{ backgroundColor: style.bar }} />
+        <div className="relative flex gap-0 bg-bg-secondary border border-border-warm rounded-lg overflow-hidden card-hover mb-3 animate-fade-up">
+            {/* Colored left bar */}
+            <div className="w-1 flex-shrink-0" style={{ backgroundColor: style.bar }} />
 
-            <div className="flex-1 p-4 min-w-0">
-                {/* Top: source badge + year */}
-                <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
-                        style={{ backgroundColor: style.bg, color: style.text }}>
-                        {p.source}
+            <div className="flex-1 p-4">
+                {/* Top row */}
+                <div className="flex items-start justify-between gap-3 mb-2">
+                    <span className={`text-[10px] font-body font-semibold tracking-widest uppercase px-2 py-0.5 rounded ${style.badge}`}>
+                        {pub.source}
                     </span>
-                    {p.year && (
-                        <span className="text-[10px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-muted)' }}>
-                            {p.year}
-                        </span>
-                    )}
+                    <span className="text-text-faint font-mono text-xs flex-shrink-0">{pub.year}</span>
                 </div>
 
                 {/* Title */}
-                <h4 className="font-display text-[15px] font-bold leading-snug line-clamp-2 mb-1.5"
-                    style={{ color: 'var(--text-primary)' }}>
-                    {p.title}
+                <h4 className="font-display text-[13px] font-semibold text-text-warm leading-snug mb-1 line-clamp-2">
+                    {pub.title}
                 </h4>
 
                 {/* Authors */}
-                <p className="text-xs mb-2 truncate" style={{ color: 'var(--text-muted)' }}>
-                    {authors}
-                </p>
+                <p className="text-text-faint font-body text-[11px] mb-2">{authors}</p>
 
                 {/* Abstract */}
-                <p className="text-[13px] leading-relaxed line-clamp-3 mb-3" style={{ color: 'var(--text-secondary)' }}>
-                    {p.abstract || 'No abstract available.'}
+                <p className="text-text-muted font-body text-[12px] leading-relaxed line-clamp-3 mb-3">
+                    {pub.abstract || 'Abstract not available.'}
                 </p>
 
                 {/* Link */}
-                {p.url && (
+                {pub.url && (
                     <a
-                        href={p.url}
+                        href={pub.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-200"
-                        style={{ color: 'var(--accent-primary)' }}
-                        onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-primary)'; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--accent-primary)'; }}
+                        className="inline-flex items-center gap-1 text-accent text-[11px] font-body font-medium hover:underline"
                     >
-                        Read Paper <ExternalLink size={12} />
+                        Read Paper <ExternalLink size={11} />
                     </a>
                 )}
             </div>
         </div>
-    );
-}
-
-function formatAuthors(authors) {
-    if (!Array.isArray(authors) || authors.length === 0) return 'Unknown Authors';
-    if (authors.length <= 2) return authors.join(', ');
-    return `${authors[0]}, ${authors[1]} et al.`;
+    )
 }
