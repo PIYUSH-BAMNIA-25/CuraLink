@@ -12,27 +12,21 @@ export default function ChatPage({ initialQuery, onBack, isActive }) {
         sendMessage, clearHistory, startNewSession, loadHistory,
     } = useChat()
 
-    const { activeSessionId, upsertSession, setActiveSession } = useChatContext()
+    const { activeSessionId, upsertSession, setActiveSession, deleteSession } = useChatContext()
     const bottomRef = useRef(null)
     const lastQueryTs = useRef(null)
 
-    // ★ FIX: When initialQuery changes AND view becomes active, start a fresh session first
+    // ★ Handle initial query from landing page
     useEffect(() => {
-        if (!isActive || !initialQuery?.query) return
-        if (initialQuery._ts === lastQueryTs.current) return // already processed
+        if (!isActive || !initialQuery?.query || initialQuery._ts === lastQueryTs.current) return
         lastQueryTs.current = initialQuery._ts
 
-        // 1. Clear everything — new session
-        startNewSession()
-
-        // 2. Send after a tick (so state clears first)
+        // Fresh session → send
+        const newSid = startNewSession()
         setTimeout(() => {
             sendMessage(initialQuery.query, initialQuery.disease || '', initialQuery.intent || '', '')
-            upsertSession(
-                sessionId, // will use the new one via ref
-                initialQuery.disease || initialQuery.query.substring(0, 35),
-                initialQuery.query
-            )
+            upsertSession(newSid, initialQuery.disease || initialQuery.query.substring(0, 35), initialQuery.query)
+            setActiveSession(newSid)
         }, 50)
     }, [initialQuery?._ts, isActive]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -41,11 +35,11 @@ export default function ChatPage({ initialQuery, onBack, isActive }) {
         bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
     }, [messages, isLoading])
 
-    // Reload on sidebar session switch
+    // ★ Session switch from sidebar — load that session's history
     useEffect(() => {
-        if (activeSessionId && activeSessionId !== sessionId) {
-            loadHistory(activeSessionId)
-        }
+        if (!activeSessionId) return
+        if (activeSessionId === sessionId) return // already on this session
+        loadHistory(activeSessionId)
     }, [activeSessionId]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const handleSend = useCallback((message, disease, intent) => {
@@ -54,25 +48,38 @@ export default function ChatPage({ initialQuery, onBack, isActive }) {
         setActiveSession(sessionId)
     }, [sendMessage, sessionId, upsertSession, setActiveSession])
 
+    // ★ Session click from sidebar
     const handleSelectSession = useCallback((sid) => {
-        if (sid !== sessionId) setActiveSession(sid)
-    }, [sessionId, setActiveSession])
+        setActiveSession(sid)
+    }, [setActiveSession])
+
+    // ★ Delete — also clear messages if deleting the active session
+    const handleDeleteSession = useCallback((sid) => {
+        deleteSession(sid)
+        if (sid === sessionId) {
+            startNewSession()
+        }
+    }, [deleteSession, sessionId, startNewSession])
 
     const handleNewSession = useCallback(() => {
         startNewSession()
         onBack()
     }, [startNewSession, onBack])
 
+    // ★ Clear — clears API-side too, resets to fresh session
+    const handleClear = useCallback(() => {
+        clearHistory()
+    }, [clearHistory])
+
     return (
         <div className="flex h-screen overflow-hidden bg-surface-lowest">
-            {/* Sidebar */}
             <Sidebar
                 onSelectSession={handleSelectSession}
                 onNewSession={handleNewSession}
+                onDeleteSession={handleDeleteSession}
                 activeSessionId={sessionId}
             />
 
-            {/* Main */}
             <main className="flex-1 flex flex-col relative h-full min-w-0">
                 {/* Header */}
                 <header className="sticky top-0 z-30 bg-surface-lowest/80 backdrop-blur-xl border-b border-surface-low px-6 py-3 flex items-center justify-between min-h-[56px]">
@@ -89,7 +96,7 @@ export default function ChatPage({ initialQuery, onBack, isActive }) {
                             </div>
                         )}
                     </div>
-                    <button onClick={clearHistory} className="text-tertiary hover:text-primary transition-colors flex items-center gap-1.5 text-xs font-body">
+                    <button onClick={handleClear} className="text-tertiary hover:text-primary transition-colors flex items-center gap-1.5 text-xs font-body">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M8 6V4h8v2m-9 0v14h10V6" /></svg>
                         Clear
                     </button>
@@ -105,12 +112,11 @@ export default function ChatPage({ initialQuery, onBack, isActive }) {
                             <p className="text-on-surface-var/60 text-sm font-body">Start by typing a query below</p>
                         </div>
                     )}
-                    {messages.map((msg, i) => <MessageBubble key={`${i}-${msg.timestamp}`} message={msg} />)}
+                    {messages.map((msg, i) => <MessageBubble key={`${sessionId}-${i}`} message={msg} />)}
                     {isLoading && <TypingIndicator />}
                     <div ref={bottomRef} />
                 </div>
 
-                {/* Input */}
                 <ChatInput onSend={handleSend} isLoading={isLoading} context={context} />
             </main>
         </div>

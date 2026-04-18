@@ -1,12 +1,7 @@
-/**
- * CuraLink — useChat Hook
- * Fixed: startNewSession properly resets everything. sendMessage marks messages as isNew.
- */
 import { useState, useCallback, useRef } from 'react'
 import * as api from '../services/api.service'
 
 const STORAGE_KEY = 'curalink_sessionId'
-
 function stored() { try { return localStorage.getItem(STORAGE_KEY) || '' } catch { return '' } }
 function store(id) { try { localStorage.setItem(STORAGE_KEY, id) } catch { } }
 
@@ -14,31 +9,27 @@ export default function useChat() {
     const [messages, setMessages] = useState([])
     const [isLoading, setIsLoading] = useState(false)
     const [sessionId, setSessionId] = useState(() => {
-        const s = stored()
-        if (s) return s
-        const id = crypto.randomUUID()
-        store(id)
-        return id
+        const s = stored(); if (s) return s
+        const id = crypto.randomUUID(); store(id); return id
     })
     const [context, setContext] = useState({ disease: '', intent: '', location: '' })
-    const sessionRef = useRef(sessionId)
-    sessionRef.current = sessionId
+
+    // ★ Use ref so callbacks always see latest sessionId
+    const sidRef = useRef(sessionId)
+    const updateSessionId = (id) => { setSessionId(id); store(id); sidRef.current = id }
 
     const sendMessage = useCallback(async (message, disease, intent, location) => {
         if (!message.trim()) return
-        const sid = sessionRef.current
+        const sid = sidRef.current
 
-        const resolvedDisease = disease || context.disease
-        const resolvedIntent = intent || context.intent
-
-        // Optimistic user message
         setMessages(prev => [...prev, {
             role: 'user', content: message, timestamp: new Date().toISOString(),
         }])
         setIsLoading(true)
 
         const { data, error } = await api.sendMessage({
-            message, sessionId: sid, disease: resolvedDisease, intent: resolvedIntent, location: location || '',
+            message, sessionId: sid,
+            disease: disease || '', intent: intent || '', location: location || '',
         })
 
         if (error || !data?.success) {
@@ -49,72 +40,64 @@ export default function useChat() {
             return
         }
 
-        // Sync sessionId from server
-        if (data.sessionId && data.sessionId !== sid) {
-            setSessionId(data.sessionId)
-            store(data.sessionId)
-            sessionRef.current = data.sessionId
-        }
+        if (data.sessionId && data.sessionId !== sid) updateSessionId(data.sessionId)
 
-        // ★ Mark as isNew so typewriter triggers
         setMessages(prev => [...prev, {
             role: 'assistant',
             content: data.response?.text || '',
             publications: data.response?.publications || [],
             clinicalTrials: data.response?.clinicalTrials || [],
             sources: data.response?.sources || [],
-            queryExpanded: data.response?.queryExpanded || '',
             timestamp: new Date().toISOString(),
-            isNew: true,
+            isNew: true, // ★ triggers typewriter
         }])
 
-        if (resolvedDisease || resolvedIntent) {
-            setContext({
-                disease: resolvedDisease || context.disease,
-                intent: resolvedIntent || context.intent,
-                location: location || context.location,
-            })
-        }
-        setIsLoading(false)
-    }, [context])
+        const rd = disease || data.response?.context?.disease || ''
+        const ri = intent || data.response?.context?.intent || ''
+        if (rd || ri) setContext({ disease: rd, intent: ri, location: location || '' })
 
+        setIsLoading(false)
+    }, [])
+
+    // ★ loadHistory: completely replaces messages with the session's history
     const loadHistory = useCallback(async (sid) => {
-        const id = sid || sessionRef.current
-        if (!id) return
-        const { data } = await api.getHistory(id)
+        if (!sid) return false
+        updateSessionId(sid)
+
+        const { data } = await api.getHistory(sid)
         if (data?.success && data.messages?.length > 0) {
-            setSessionId(id)
-            store(id)
-            sessionRef.current = id
-            // ★ History messages: isNew = false → skip typewriter
             setMessages(data.messages.map(m => ({
                 role: m.role, content: m.content,
                 publications: m.publications || [],
                 clinicalTrials: m.clinicalTrials || [],
                 sources: m.sources || [],
                 timestamp: m.timestamp || new Date().toISOString(),
-                isNew: false,
+                isNew: false, // ★ skip typewriter for history
             })))
             if (data.context) setContext(data.context)
+            return true
+        } else {
+            // No history found (404 or empty) — clear messages
+            setMessages([])
+            return false
         }
     }, [])
 
     const clearHistory = useCallback(async () => {
-        await api.clearHistory(sessionRef.current)
+        await api.clearHistory(sidRef.current).catch(() => { })
         setMessages([])
         setContext({ disease: '', intent: '', location: '' })
         const newId = crypto.randomUUID()
-        setSessionId(newId); store(newId); sessionRef.current = newId
+        updateSessionId(newId)
     }, [])
 
-    // ★ Properly resets EVERYTHING for a fresh session
+    // ★ Fully resets for a new session
     const startNewSession = useCallback(() => {
         const newId = crypto.randomUUID()
         setMessages([])
         setContext({ disease: '', intent: '', location: '' })
-        setSessionId(newId)
-        store(newId)
-        sessionRef.current = newId
+        setIsLoading(false)
+        updateSessionId(newId)
         return newId
     }, [])
 

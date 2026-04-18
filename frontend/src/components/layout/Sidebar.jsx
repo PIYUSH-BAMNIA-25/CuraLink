@@ -9,8 +9,8 @@ function timeAgo(d) {
     return `${Math.floor(s / 86400)}d ago`
 }
 
-export default function Sidebar({ onSelectSession, onNewSession, activeSessionId }) {
-    const { sessions, deleteSession } = useChatContext()
+export default function Sidebar({ onSelectSession, onNewSession, onDeleteSession, activeSessionId }) {
+    const { sessions } = useChatContext()
 
     return (
         <nav className="hidden md:flex flex-col h-screen w-80 bg-surface-lowest border-r border-surface-low py-8 gap-6 overflow-y-auto flex-shrink-0">
@@ -51,8 +51,8 @@ export default function Sidebar({ onSelectSession, onNewSession, activeSessionId
                             key={s.sessionId}
                             onClick={() => onSelectSession(s.sessionId)}
                             className={`w-full text-left px-4 py-2.5 rounded-lg transition-all duration-200 group relative ${isActive
-                                    ? 'bg-primary/5 border-l-2 border-primary ghost-shadow'
-                                    : 'border-l-2 border-transparent hover:bg-surface-cont hover:border-primary/40'
+                                ? 'bg-primary/5 border-l-2 border-primary ghost-shadow'
+                                : 'border-l-2 border-transparent hover:bg-surface-cont hover:border-primary/40'
                                 }`}
                         >
                             <div className="flex items-start justify-between gap-2">
@@ -67,7 +67,7 @@ export default function Sidebar({ onSelectSession, onNewSession, activeSessionId
                                 <div className="flex flex-col items-end gap-1 flex-shrink-0">
                                     <span className="text-[9px] text-tertiary/40">{timeAgo(s.timestamp)}</span>
                                     <button
-                                        onClick={(e) => { e.stopPropagation(); deleteSession(s.sessionId) }}
+                                        onClick={(e) => { e.stopPropagation(); onDeleteSession?.(s.sessionId) }}
                                         className="opacity-0 group-hover:opacity-100 p-0.5 text-error transition-opacity duration-200"
                                     >
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M8 6V4h8v2m-9 0v14h10V6" /></svg>
