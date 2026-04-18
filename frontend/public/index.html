@@ -5,6 +5,8 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>CuraLink — AI Medical Research Companion</title>
+    <meta name="description"
+        content="AI-powered medical research assistant that synthesizes peer-reviewed literature, clinical trials, and medical intelligence." />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&family=JetBrains+Mono:wght@400;500&display=swap"
@@ -17,49 +19,17 @@
             theme: {
                 extend: {
                     colors: {
-                        "surface-container-lowest": "#0c0e14",
-                        "surface-container-low": "#191b22",
-                        "on-tertiary-container": "#454035",
-                        "outline": "#998f81",
-                        "surface-dim": "#111319",
-                        "on-primary": "#402d00",
-                        "outline-variant": "#4d463a",
-                        "tertiary-fixed": "#eae2d2",
-                        "secondary": "#bfc6db",
-                        "surface-container-highest": "#33343b",
-                        "on-tertiary": "#343025",
-                        "surface-tint": "#e3c285",
-                        "surface-variant": "#33343b",
-                        "primary-fixed": "#ffdea3",
-                        "on-secondary": "#293041",
-                        "primary-fixed-dim": "#e3c285",
-                        "error": "#ffb4ab",
-                        "primary": "#e5c487",
-                        "on-surface-variant": "#d0c5b5",
-                        "on-error": "#690005",
-                        "secondary-container": "#42495a",
-                        "tertiary": "#cfc7b8",
-                        "inverse-on-surface": "#2e3037",
-                        "on-background": "#e2e2eb",
-                        "inverse-surface": "#e2e2eb",
-                        "on-surface": "#e2e2eb",
-                        "surface": "#111319",
-                        "on-secondary-container": "#b1b8cd",
-                        "inverse-primary": "#735b28",
-                        "surface-bright": "#373940",
-                        "primary-container": "#c8a96e",
-                        "background": "#111319",
-                        "surface-container-high": "#282a30",
-                        "surface-container": "#1e1f26",
-                        "tertiary-container": "#b3ac9d",
+                        "surface-container-lowest": "#0c0e14", "surface-container-low": "#191b22", "outline": "#998f81", "surface-dim": "#111319",
+                        "on-primary": "#402d00", "outline-variant": "#4d463a", "secondary": "#bfc6db", "surface-container-highest": "#33343b",
+                        "on-tertiary": "#343025", "surface-tint": "#e3c285", "surface-variant": "#33343b", "primary-fixed": "#ffdea3",
+                        "on-secondary": "#293041", "primary-fixed-dim": "#e3c285", "error": "#ffb4ab", "primary": "#e5c487",
+                        "on-surface-variant": "#d0c5b5", "on-error": "#690005", "secondary-container": "#42495a", "tertiary": "#cfc7b8",
+                        "inverse-on-surface": "#2e3037", "on-background": "#e2e2eb", "inverse-surface": "#e2e2eb", "on-surface": "#e2e2eb",
+                        "surface": "#111319", "on-secondary-container": "#b1b8cd", "surface-bright": "#373940", "primary-container": "#c8a96e",
+                        "background": "#111319", "surface-container-high": "#282a30", "surface-container": "#1e1f26", "tertiary-container": "#b3ac9d",
                     },
                     borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" },
-                    fontFamily: {
-                        headline: ["Newsreader"],
-                        body: ["Manrope"],
-                        label: ["Manrope"],
-                        mono: ["JetBrains Mono", "monospace"],
-                    },
+                    fontFamily: { headline: ["Newsreader"], body: ["Manrope"], label: ["Manrope"], mono: ["JetBrains Mono", "monospace"] },
                 },
             },
         }
@@ -103,36 +73,36 @@
         @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translateY(16px);
+                transform: translateY(16px)
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0)
             }
         }
 
         @keyframes slideInLeft {
             from {
                 opacity: 0;
-                transform: translateX(-20px);
+                transform: translateX(-20px)
             }
 
             to {
                 opacity: 1;
-                transform: translateX(0);
+                transform: translateX(0)
             }
         }
 
         @keyframes slideInRight {
             from {
                 opacity: 0;
-                transform: translateX(20px);
+                transform: translateX(20px)
             }
 
             to {
                 opacity: 1;
-                transform: translateX(0);
+                transform: translateX(0)
             }
         }
 
@@ -140,11 +110,11 @@
 
             0%,
             100% {
-                opacity: 1;
+                opacity: 1
             }
 
             50% {
-                opacity: 0;
+                opacity: 0
             }
         }
 
@@ -152,11 +122,11 @@
 
             0%,
             100% {
-                box-shadow: 0 0 0 0 rgba(229, 196, 135, 0);
+                box-shadow: 0 0 0 0 rgba(229, 196, 135, 0)
             }
 
             50% {
-                box-shadow: 0 0 0 8px rgba(229, 196, 135, 0.15);
+                box-shadow: 0 0 0 8px rgba(229, 196, 135, 0.15)
             }
         }
 
@@ -165,47 +135,35 @@
             0%,
             80%,
             100% {
-                transform: translateY(0);
+                transform: translateY(0)
             }
 
             40% {
-                transform: translateY(-6px);
+                transform: translateY(-6px)
             }
         }
 
         @keyframes scaleIn {
             from {
                 opacity: 0;
-                transform: scale(0.8);
+                transform: scale(0.8)
             }
 
             to {
                 opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes slideOutLeft {
-            from {
-                opacity: 1;
-                transform: translateX(0);
-            }
-
-            to {
-                opacity: 0;
-                transform: translateX(-20px);
+                transform: scale(1)
             }
         }
 
         @keyframes fadeOut {
             from {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translateY(0) scale(1)
             }
 
             to {
                 opacity: 0;
-                transform: translateY(-10px) scale(0.97);
+                transform: translateY(-10px) scale(0.97)
             }
         }
 
@@ -274,11 +232,8 @@
 
 <body class="bg-surface-container-lowest text-on-surface font-body min-h-screen overflow-hidden relative">
 
-    <!-- ══════════════════════════════════════════════════════ -->
-    <!-- LANDING VIEW                                         -->
-    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- ══════════ LANDING VIEW ══════════ -->
     <div id="landingView" class="flex flex-col min-h-screen relative z-10">
-        <!-- Top Nav -->
         <nav class="flex justify-between items-center px-8 h-20 w-full absolute top-0 z-50">
             <div class="text-2xl font-headline italic text-primary drop-shadow-[0_0_10px_rgba(200,169,110,0.3)]">
                 CuraLink</div>
@@ -287,10 +242,8 @@
                 Research</button>
         </nav>
 
-        <!-- Main -->
         <main
             class="flex-1 flex flex-col items-center justify-center px-4 relative z-10 w-full max-w-4xl mx-auto mt-20">
-            <!-- Monogram -->
             <div id="l-mono"
                 class="w-20 h-20 rounded-full border border-primary/20 flex items-center justify-center mb-8 relative group anim-scale-in"
                 style="animation-delay:0ms">
@@ -299,19 +252,14 @@
                 </div>
                 <span class="font-headline text-4xl text-primary drop-shadow-[0_0_8px_rgba(229,196,135,0.4)]">C</span>
             </div>
-
-            <!-- Headline -->
             <h1 id="l-h1"
                 class="font-headline text-5xl md:text-6xl text-on-surface mb-4 text-center tracking-tight anim-fade-up"
                 style="animation-delay:80ms">Your Medical Research Companion</h1>
-
-            <!-- Subtitle -->
             <p id="l-sub"
                 class="text-on-surface-variant text-lg md:text-xl font-body max-w-2xl text-center mb-12 opacity-80 anim-fade-up"
                 style="animation-delay:160ms">Synthesize peer-reviewed literature, track clinical trials, and explore
                 medical intelligence with precision.</p>
 
-            <!-- Search Plinth -->
             <div id="l-search"
                 class="w-full max-w-[640px] bg-surface-container-highest rounded-full p-2 flex items-center gap-3 relative ghost-shadow transition-all duration-300 focus-within:ghost-shadow-strong ring-1 ring-outline-variant/15 anim-fade-up"
                 style="animation-delay:240ms">
@@ -328,32 +276,30 @@
                     class="flex-1 bg-transparent border-none text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 font-body text-base w-full min-w-0"
                     placeholder="Ask about a condition, treatment, or research..."
                     onkeydown="if(event.key==='Enter')handleLandingSend()" />
-                <button id="landingSendBtn" onclick="handleLandingSend()"
+                <button onclick="handleLandingSend()"
                     class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-fixed transition-all duration-200 flex-shrink-0">
                     <span class="material-symbols-outlined"
                         style="font-variation-settings:'FILL' 1;">arrow_upward</span>
                 </button>
             </div>
 
-            <!-- Example Chips -->
             <div id="l-chips" class="flex flex-wrap justify-center gap-3 mt-10 w-full max-w-3xl anim-fade-up"
                 style="animation-delay:320ms">
-                <button onclick="fillExample('Latest treatments for Parkinson\\'s','parkinson')"
+                <button onclick="fillExample('Latest treatments for Parkinson\\'s','parkinson','treatment options')"
                     class="bg-surface-container text-on-surface-variant px-5 py-2 rounded-full text-sm font-label hover:bg-primary/10 hover:text-primary transition-colors border border-outline-variant/15">Parkinson's
                     treatments</button>
-                <button onclick="fillExample('Clinical trials for diabetes type 2','diabetes')"
+                <button onclick="fillExample('Clinical trials for diabetes type 2','diabetes','clinical trials')"
                     class="bg-surface-container text-on-surface-variant px-5 py-2 rounded-full text-sm font-label hover:bg-primary/10 hover:text-primary transition-colors border border-outline-variant/15">Diabetes
                     trials</button>
-                <button onclick="fillExample('Recent Alzheimer\\'s research findings','alzheimer')"
+                <button onclick="fillExample('Recent Alzheimer\\'s research findings','alzheimer','recent research')"
                     class="bg-surface-container text-on-surface-variant px-5 py-2 rounded-full text-sm font-label hover:bg-primary/10 hover:text-primary transition-colors border border-outline-variant/15">Alzheimer's
                     research</button>
-                <button onclick="fillExample('Heart disease prevention studies','heart disease')"
+                <button onclick="fillExample('Heart disease prevention studies','heart disease','prevention')"
                     class="bg-surface-container text-on-surface-variant px-5 py-2 rounded-full text-sm font-label hover:bg-primary/10 hover:text-primary transition-colors border border-outline-variant/15">Heart
                     disease</button>
             </div>
         </main>
 
-        <!-- Footer -->
         <footer id="l-footer"
             class="w-full py-8 text-center text-on-surface-variant/40 text-xs font-label uppercase tracking-widest relative z-10 anim-fade-up"
             style="animation-delay:400ms">
@@ -361,18 +307,14 @@
         </footer>
     </div>
 
-    <!-- Background Ambient Glow -->
     <div id="ambientGlow"
         class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0">
     </div>
 
 
-    <!-- ══════════════════════════════════════════════════════ -->
-    <!-- CHAT VIEW                                            -->
-    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- ══════════ CHAT VIEW ══════════ -->
     <div id="chatView" class="hidden h-screen overflow-hidden relative z-10">
         <div class="flex h-full">
-
             <!-- Sidebar -->
             <nav id="chatSidebar"
                 class="hidden md:flex flex-col h-screen w-80 bg-surface-container-lowest border-r border-surface-container-low py-8 gap-6 overflow-y-auto flex-shrink-0">
@@ -386,51 +328,48 @@
                     <button onclick="backToLanding()"
                         class="w-full py-2.5 px-5 rounded-full bg-transparent border border-outline-variant/30 text-primary font-body text-sm flex items-center justify-center gap-2 hover:bg-primary/5 transition-all duration-300 ghost-shadow group">
                         <span
-                            class="material-symbols-outlined text-lg group-hover:scale-110 transition-transform">add</span>
-                        New Research
+                            class="material-symbols-outlined text-lg group-hover:scale-110 transition-transform">add</span>New
+                        Research
                     </button>
                 </div>
-
                 <div class="px-8 mt-4">
                     <h2 class="text-tertiary text-[10px] font-label uppercase tracking-widest opacity-60">Recent
                         Sessions</h2>
                 </div>
-                <div id="sessionList" class="flex flex-col px-3 gap-0.5"></div>
-
+                <div id="sessionList" class="flex flex-col px-3 gap-0.5 flex-1 overflow-y-auto"></div>
                 <div class="mt-auto px-8 pt-4 border-t border-surface-container-low">
                     <p class="text-[10px] text-tertiary/40 font-label uppercase tracking-widest text-center">CuraLink
-                        v1.0 · AI Research</p>
+                        v1.0</p>
                 </div>
             </nav>
 
-            <!-- Main Chat Area -->
+            <!-- Main Chat -->
             <main class="flex-1 flex flex-col relative h-full min-w-0">
-                <!-- Header -->
-                <header id="chatHeader"
+                <header
                     class="sticky top-0 z-30 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-surface-container-low px-6 py-3 flex items-center justify-between min-h-[56px]">
                     <div class="flex items-center gap-2">
                         <div class="flex items-center gap-1.5 bg-surface-container-high py-1 px-3 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-                            <span class="text-primary font-body text-[10px] tracking-wider uppercase">Active</span>
+                            <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                            <span id="statusLabel"
+                                class="text-primary font-body text-[10px] tracking-wider uppercase">Connected</span>
                         </div>
                         <div id="headerDisease"
                             class="bg-surface-container py-1 px-3 rounded-full border border-outline-variant/20 hidden">
                             <span class="text-on-surface-variant font-body text-xs"></span>
                         </div>
                     </div>
-                    <button onclick="clearChat()"
+                    <button onclick="clearCurrentChat()"
                         class="text-tertiary hover:text-primary transition-colors flex items-center gap-1.5 text-xs font-body">
                         <span class="material-symbols-outlined text-base">clear_all</span>Clear
                     </button>
                 </header>
 
-                <!-- Chat Feed -->
                 <div id="chatFeed"
                     class="flex-1 overflow-y-auto px-6 pt-6 pb-40 flex flex-col gap-8 w-full max-w-4xl mx-auto"></div>
 
-                <!-- Scroll-to-bottom button -->
                 <button id="scrollBtn" onclick="scrollToBottom()"
-                    class="hidden fixed bottom-36 right-8 w-9 h-9 rounded-full bg-primary/20 text-primary border border-primary/30 flex items-center justify-center hover:bg-primary/30 transition-all z-40 ghost-shadow">
+                    class="hidden fixed bottom-36 right-8 w-9 h-9 rounded-full bg-primary/20 text-primary border border-primary/30 items-center justify-center hover:bg-primary/30 transition-all z-40 ghost-shadow"
+                    style="display:none">
                     <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
                 </button>
 
@@ -440,6 +379,19 @@
                     <div class="max-w-3xl mx-auto relative group">
                         <div
                             class="absolute inset-0 bg-primary/5 rounded-2xl blur-xl group-focus-within:bg-primary/10 transition-colors duration-500 -z-10">
+                        </div>
+                        <!-- Context chips -->
+                        <div id="chatContextChips" class="flex flex-wrap gap-2 mb-2 hidden">
+                            <span id="chatDiseaseChip"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary text-[11px] font-body hidden">
+                                <span id="chatDiseaseText"></span>
+                                <button onclick="clearChatDisease()" class="hover:text-on-surface">×</button>
+                            </span>
+                            <span id="chatIntentChip"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-container border border-outline-variant/20 rounded-full text-tertiary text-[11px] font-body hidden">
+                                <span id="chatIntentText"></span>
+                                <button onclick="clearChatIntent()" class="hover:text-on-surface">×</button>
+                            </span>
                         </div>
                         <div
                             class="bg-surface-container-highest rounded-2xl p-2 flex items-end gap-2 border border-outline-variant/15 ghost-shadow relative z-10 transition-shadow duration-300 group-focus-within:ghost-shadow-strong">
@@ -465,304 +417,229 @@
 
 
     <script>
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
+        // CONFIG
+        // ════════════════════════════════════════════════════
+        const API_BASE = 'http://localhost:5000/api';
+        const STORAGE_SESSION_KEY = 'curalink_sessionId';
+        const STORAGE_SESSIONS_KEY = 'curalink_sessions';
+
+        // ════════════════════════════════════════════════════
         // STATE
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
         let currentView = 'landing';
         let currentDisease = '';
-        let activeSessionIdx = 0;
+        let currentIntent = '';
+        let sessionId = localStorage.getItem(STORAGE_SESSION_KEY) || crypto.randomUUID();
+        localStorage.setItem(STORAGE_SESSION_KEY, sessionId);
 
-        const demoSessions = [
-            {
-                id: 's1', title: 'Rheumatoid Arthritis', disease: 'Rheumatoid Arthritis',
-                messages: [
-                    { role: 'user', text: 'Summarize recent clinical trials for targeted therapies in rheumatoid arthritis, focusing on phase 3 results.' },
-                    {
-                        role: 'assistant', text: 'I have analyzed the current landscape of **phase 3 clinical trials** for rheumatoid arthritis targeted therapies over the last 24 months.\n\nThe data indicates a significant focus on **JAK inhibitors** and novel biological DMARDs. Upadacitinib demonstrated significant improvements in clinical outcomes compared to placebo. Filgotinib shows promising long-term safety profiles in extension studies.\n\n**Key Findings:**\n- JAK inhibitors show 40-65% ACR50 response rates\n- Newer biologics target IL-6 pathway with fewer side effects\n- Combination therapy remains gold standard for severe cases',
-                        pubs: [
-                            { source: 'PubMed', title: 'Efficacy and Safety of Upadacitinib in Patients with Rheumatoid Arthritis: A Systematic Review', authors: 'Smolen JS, et al.', journal: 'Journal of Rheumatology', year: 'Oct 2023', abstract: 'This review analyzes data from recent phase 3 trials, confirming that Upadacitinib demonstrates significant improvements in clinical outcomes compared to placebo and standard care protocols.', color: '#2e5b4f' },
-                            { source: 'PubMed', title: 'Comparative Effectiveness of Biologic vs Targeted Synthetic DMARDs', authors: 'Curtis JR, et al.', journal: 'Annals of Rheumatic Diseases', year: 'Mar 2024', abstract: 'A comprehensive analysis comparing biologic DMARDs with targeted synthetic DMARDs in treatment-resistant rheumatoid arthritis patients over 52 weeks.', color: '#2e5b4f' },
-                        ],
-                        trials: [
-                            { title: 'Study to Evaluate Long-Term Safety and Efficacy of Filgotinib', sponsor: 'Gilead Sciences', nct: 'NCT02886728', status: 'Recruiting', phase: 'Phase 3', location: 'Boston, MA', color: '#8c4a5c' },
-                            { title: 'Upadacitinib Monotherapy vs Methotrexate in Early RA', sponsor: 'AbbVie Inc.', nct: 'NCT04648072', status: 'Active', phase: 'Phase 3', location: 'New York, NY', color: '#8c4a5c' },
-                        ],
-                        sources: [
-                            'Smolen JS, et al. "Efficacy and Safety of Upadacitinib." J Rheumatology, Oct 2023.',
-                            'Curtis JR, et al. "Comparative Effectiveness of Biologic vs Targeted Synthetic DMARDs." Ann Rheum Dis, Mar 2024.',
-                            'ClinicalTrials.gov: NCT02886728 — Filgotinib Long-Term Extension Study.',
-                        ]
-                    },
-                ]
-            },
-            {
-                id: 's2', title: 'Parkinson\'s Disease', disease: 'Parkinson\'s',
-                messages: [
-                    { role: 'user', text: 'What are the latest gene therapy approaches for Parkinson\'s disease?' },
-                    {
-                        role: 'assistant', text: 'Recent advances in **gene therapy** for Parkinson\'s disease represent a paradigm shift in treatment approaches.\n\nThe most promising vectors utilize **AAV2-based delivery systems** targeting the subthalamic nucleus. Clinical trials are showing sustained improvement in motor function scores over 36-month follow-up periods.\n\n**Emerging Approaches:**\n- GDNF gene therapy via convection-enhanced delivery\n- AADC gene therapy showing 30% motor improvement\n- Optogenetic approaches in preclinical stages',
-                        pubs: [
-                            { source: 'OpenAlex', title: 'AAV2-GDNF Gene Therapy for Advanced Parkinson\'s: Phase 2 Results', authors: 'Christine CW, et al.', journal: 'Nature Medicine', year: 'Jan 2024', abstract: 'This phase 2 trial demonstrates that AAV2-GDNF delivered via convection-enhanced delivery is well-tolerated and shows dose-dependent efficacy.', color: '#2a3a5c' },
-                        ],
-                        trials: [
-                            { title: 'Gene Therapy Study for Parkinson\'s Disease (RESTORE-1)', sponsor: 'Neurocrine Biosciences', nct: 'NCT05603312', status: 'Recruiting', phase: 'Phase 2', location: 'San Francisco, CA', color: '#8c4a5c' },
-                        ],
-                        sources: ['Christine CW, et al. "AAV2-GDNF Gene Therapy." Nature Medicine, Jan 2024.']
-                    },
-                ]
-            },
-            {
-                id: 's3', title: 'Type 2 Diabetes', disease: 'Diabetes',
-                messages: [
-                    { role: 'user', text: 'Compare efficacy of GLP-1 receptor agonists for type 2 diabetes management.' },
-                    {
-                        role: 'assistant', text: '**GLP-1 receptor agonists** have transformed type 2 diabetes management in recent years.\n\nSemaglutide leads in both glycemic control and weight reduction outcomes. Tirzepatide (dual GIP/GLP-1 agonist) shows even greater HbA1c reduction in head-to-head trials.\n\n**Comparative Data:**\n- Semaglutide: HbA1c reduction 1.5-1.8%\n- Tirzepatide: HbA1c reduction 2.0-2.4%\n- Dulaglutide: HbA1c reduction 1.1-1.4%\n- Cardiovascular benefits confirmed for semaglutide and liraglutide',
-                        pubs: [
-                            { source: 'PubMed', title: 'SURPASS-4: Tirzepatide vs Insulin Glargine in Type 2 Diabetes', authors: 'Del Prato S, et al.', journal: 'The Lancet', year: 'Nov 2023', abstract: 'Tirzepatide demonstrated superior glycemic control and significant weight loss compared to insulin glargine over 52 weeks.', color: '#2e5b4f' },
-                        ],
-                        trials: [
-                            { title: 'Oral Semaglutide Cardiovascular Outcomes Trial (SOUL)', sponsor: 'Novo Nordisk', nct: 'NCT03914326', status: 'Active', phase: 'Phase 3', location: 'Chicago, IL', color: '#8c4a5c' },
-                        ],
-                        sources: ['Del Prato S, et al. "SURPASS-4 Trial Results." The Lancet, Nov 2023.']
-                    },
-                ]
-            },
-        ];
-
-        // ════════════════════════════════════════════════════════
-        // AMBIENT GLOW (mouse follow on landing)
-        // ════════════════════════════════════════════════════════
-        let glowX = 0.5, glowY = 0.5, targetX = 0.5, targetY = 0.5;
-        document.addEventListener('mousemove', e => {
-            if (currentView !== 'landing') return;
-            targetX = e.clientX / window.innerWidth;
-            targetY = e.clientY / window.innerHeight;
-        });
-        (function lerpGlow() {
-            glowX += (targetX - glowX) * 0.03;
-            glowY += (targetY - glowY) * 0.03;
-            const el = document.getElementById('ambientGlow');
-            if (el) el.style.transform = `translate(${(glowX - 0.5) * 200}px, ${(glowY - 0.5) * 200}px)`;
-            requestAnimationFrame(lerpGlow);
-        })();
-
-        // ════════════════════════════════════════════════════════
-        // LANDING FUNCTIONS
-        // ════════════════════════════════════════════════════════
-        function editDisease() {
-            document.getElementById('diseaseChip').classList.add('hidden');
-            const inp = document.getElementById('diseaseInput');
-            inp.classList.remove('hidden');
-            inp.value = currentDisease;
-            inp.focus();
+        function getSessions() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_SESSIONS_KEY) || '[]'); } catch { return []; }
         }
-        function finishDiseaseEdit() {
-            const inp = document.getElementById('diseaseInput');
-            currentDisease = inp.value.trim();
-            inp.classList.add('hidden');
-            const chip = document.getElementById('diseaseChip');
-            chip.classList.remove('hidden');
-            document.getElementById('diseaseLabel').textContent = currentDisease || 'Disease';
-            if (currentDisease) {
-                document.getElementById('mainInput').placeholder = 'Now describe what you want to know...';
-            }
-        }
-        function fillExample(text, disease) {
-            document.getElementById('mainInput').value = text;
-            currentDisease = disease;
-            document.getElementById('diseaseLabel').textContent = disease;
-            handleLandingSend();
-        }
-        function handleLandingSend() {
-            const input = document.getElementById('mainInput');
-            const text = input.value.trim();
-            if (!text) return;
-            input.value = '';
-            transitionToChat(text, currentDisease);
+        function saveSessions(s) { localStorage.setItem(STORAGE_SESSIONS_KEY, JSON.stringify(s)); }
+        function upsertSession(title, lastMsg) {
+            const sessions = getSessions();
+            const idx = sessions.findIndex(s => s.id === sessionId);
+            const entry = { id: sessionId, title: title || 'New Research', lastMessage: lastMsg || '', timestamp: new Date().toISOString() };
+            if (idx >= 0) sessions[idx] = { ...sessions[idx], ...entry };
+            else sessions.unshift(entry);
+            saveSessions(sessions.slice(0, 20));
+            renderSessions();
         }
 
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
+        // AMBIENT GLOW
+        // ════════════════════════════════════════════════════
+        let glowX = .5, glowY = .5, tX = .5, tY = .5;
+        document.addEventListener('mousemove', e => { if (currentView !== 'landing') return; tX = e.clientX / window.innerWidth; tY = e.clientY / window.innerHeight; });
+        (function lerpGlow() { glowX += (tX - glowX) * .03; glowY += (tY - glowY) * .03; const el = document.getElementById('ambientGlow'); if (el) el.style.transform = `translate(${(glowX - .5) * 200}px,${(glowY - .5) * 200}px)`; requestAnimationFrame(lerpGlow) })();
+
+        // ════════════════════════════════════════════════════
+        // LANDING
+        // ════════════════════════════════════════════════════
+        function editDisease() { document.getElementById('diseaseChip').classList.add('hidden'); const i = document.getElementById('diseaseInput'); i.classList.remove('hidden'); i.value = currentDisease; i.focus(); }
+        function finishDiseaseEdit() { const i = document.getElementById('diseaseInput'); currentDisease = i.value.trim(); i.classList.add('hidden'); document.getElementById('diseaseChip').classList.remove('hidden'); document.getElementById('diseaseLabel').textContent = currentDisease || 'Disease'; if (currentDisease) document.getElementById('mainInput').placeholder = 'Now describe what you want to know...'; }
+        function fillExample(text, disease, intent) { document.getElementById('mainInput').value = text; currentDisease = disease; currentIntent = intent; document.getElementById('diseaseLabel').textContent = disease; handleLandingSend(); }
+        function handleLandingSend() { const input = document.getElementById('mainInput'); const text = input.value.trim(); if (!text) return; input.value = ''; transitionToChat(text, currentDisease, currentIntent); }
+
+        // ════════════════════════════════════════════════════
         // VIEW TRANSITIONS
-        // ════════════════════════════════════════════════════════
-        function transitionToChat(query, disease) {
-            const els = ['l-mono', 'l-h1', 'l-sub', 'l-search', 'l-chips', 'l-footer'];
-            els.forEach((id, i) => {
-                const el = document.getElementById(id);
-                if (el) { el.style.animation = `fadeOut 0.25s ease ${i * 50}ms forwards`; }
-            });
-
+        // ════════════════════════════════════════════════════
+        function transitionToChat(query, disease, intent) {
+            ['l-mono', 'l-h1', 'l-sub', 'l-search', 'l-chips', 'l-footer'].forEach((id, i) => { const el = document.getElementById(id); if (el) el.style.animation = `fadeOut 0.25s ease ${i * 50}ms forwards`; });
             setTimeout(() => {
                 document.getElementById('landingView').classList.add('hidden');
                 document.getElementById('chatView').classList.remove('hidden');
                 currentView = 'chat';
-
-                // Animate sidebar
-                const sidebar = document.getElementById('chatSidebar');
-                if (sidebar) { sidebar.style.animation = 'slideInLeft 0.4s cubic-bezier(0.16,1,0.3,1) forwards'; }
-
-                // Set header disease
-                if (disease) {
-                    const hd = document.getElementById('headerDisease');
-                    hd.classList.remove('hidden');
-                    hd.querySelector('span').textContent = disease;
-                }
-
-                renderSessions();
-                clearChat();
-                sendMessage(query, disease);
+                const sidebar = document.getElementById('chatSidebar'); if (sidebar) sidebar.style.animation = 'slideInLeft 0.4s cubic-bezier(0.16,1,0.3,1) forwards';
+                currentDisease = disease || ''; currentIntent = intent || '';
+                updateHeaderDisease(); updateChatChips();
+                sessionId = crypto.randomUUID(); localStorage.setItem(STORAGE_SESSION_KEY, sessionId);
+                clearChat(); renderSessions();
+                if (query) sendMessage(query, disease, intent);
             }, 350);
         }
-
         function showChat() {
             document.getElementById('landingView').classList.add('hidden');
             document.getElementById('chatView').classList.remove('hidden');
             currentView = 'chat';
-            renderSessions();
-            clearChat();
+            sessionId = crypto.randomUUID(); localStorage.setItem(STORAGE_SESSION_KEY, sessionId);
+            clearChat(); renderSessions(); updateChatChips();
         }
-
         function backToLanding() {
             document.getElementById('chatView').classList.add('hidden');
-            const lv = document.getElementById('landingView');
-            lv.classList.remove('hidden');
-            currentView = 'landing';
-            // Re-trigger entrance animations
-            ['l-mono', 'l-h1', 'l-sub', 'l-search', 'l-chips', 'l-footer'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) { el.style.animation = 'none'; void el.offsetHeight; el.style.animation = ''; }
-            });
-            currentDisease = '';
+            const lv = document.getElementById('landingView'); lv.classList.remove('hidden'); currentView = 'landing';
+            ['l-mono', 'l-h1', 'l-sub', 'l-search', 'l-chips', 'l-footer'].forEach(id => { const el = document.getElementById(id); if (el) { el.style.animation = 'none'; void el.offsetHeight; el.style.animation = ''; } });
+            currentDisease = ''; currentIntent = '';
             document.getElementById('diseaseLabel').textContent = 'Disease';
             document.getElementById('mainInput').placeholder = 'Ask about a condition, treatment, or research...';
         }
 
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
+        // HEADER + CHIPS
+        // ════════════════════════════════════════════════════
+        function updateHeaderDisease() { const hd = document.getElementById('headerDisease'); if (currentDisease) { hd.classList.remove('hidden'); hd.querySelector('span').textContent = currentDisease; } else { hd.classList.add('hidden'); } }
+        function updateChatChips() {
+            const wrap = document.getElementById('chatContextChips');
+            const dc = document.getElementById('chatDiseaseChip'), dt = document.getElementById('chatDiseaseText');
+            const ic = document.getElementById('chatIntentChip'), it = document.getElementById('chatIntentText');
+            if (currentDisease) { dc.classList.remove('hidden'); dt.textContent = currentDisease; } else dc.classList.add('hidden');
+            if (currentIntent) { ic.classList.remove('hidden'); it.textContent = currentIntent; } else ic.classList.add('hidden');
+            if (currentDisease || currentIntent) wrap.classList.remove('hidden'); else wrap.classList.add('hidden');
+        }
+        function clearChatDisease() { currentDisease = ''; updateChatChips(); updateHeaderDisease(); }
+        function clearChatIntent() { currentIntent = ''; updateChatChips(); }
+
+        // ════════════════════════════════════════════════════
         // CHAT FUNCTIONS
-        // ════════════════════════════════════════════════════════
-        function clearChat() {
-            document.getElementById('chatFeed').innerHTML = '';
+        // ════════════════════════════════════════════════════
+        function clearChat() { document.getElementById('chatFeed').innerHTML = ''; }
+        function clearCurrentChat() {
+            fetch(`${API_BASE}/chat/history/${sessionId}`, { method: 'DELETE' }).catch(() => { });
+            clearChat(); currentDisease = ''; currentIntent = ''; updateChatChips(); updateHeaderDisease();
+            sessionId = crypto.randomUUID(); localStorage.setItem(STORAGE_SESSION_KEY, sessionId);
         }
+        function handleChatKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleChatSend(); } }
+        function handleChatSend() { const ta = document.getElementById('chatInput'); const text = ta.value.trim(); if (!text) return; ta.value = ''; ta.style.height = 'auto'; toggleSendBtn(); sendMessage(text, currentDisease, currentIntent); }
+        function toggleSendBtn() { const btn = document.getElementById('chatSendBtn'); const ta = document.getElementById('chatInput'); const has = ta.value.trim().length > 0; btn.disabled = !has; if (has) btn.classList.add('gold-pulse'); else btn.classList.remove('gold-pulse'); }
+        function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 128) + 'px'; }
+        function scrollToBottom() { const feed = document.getElementById('chatFeed'); feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }); }
 
-        function handleChatKey(e) {
-            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleChatSend(); }
-        }
-        function handleChatSend() {
-            const ta = document.getElementById('chatInput');
-            const text = ta.value.trim();
-            if (!text) return;
-            ta.value = '';
-            ta.style.height = 'auto';
-            toggleSendBtn();
-            sendMessage(text, currentDisease);
-        }
-
-        function toggleSendBtn() {
-            const btn = document.getElementById('chatSendBtn');
-            const ta = document.getElementById('chatInput');
-            const hasText = ta.value.trim().length > 0;
-            btn.disabled = !hasText;
-            if (hasText) { btn.classList.add('gold-pulse'); } else { btn.classList.remove('gold-pulse'); }
-        }
-
-        function autoResize(el) {
-            el.style.height = 'auto';
-            el.style.height = Math.min(el.scrollHeight, 128) + 'px';
-        }
-
-        function scrollToBottom() {
-            const feed = document.getElementById('chatFeed');
-            feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' });
-        }
-
-        // Scroll button visibility
         document.addEventListener('DOMContentLoaded', () => {
             const feed = document.getElementById('chatFeed');
-            feed?.addEventListener('scroll', () => {
-                const btn = document.getElementById('scrollBtn');
-                const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
-                btn.style.display = atBottom ? 'none' : 'flex';
-            });
+            feed?.addEventListener('scroll', () => { const btn = document.getElementById('scrollBtn'); const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80; btn.style.display = atBottom ? 'none' : 'flex'; });
         });
 
-        // ════════════════════════════════════════════════════════
-        // MESSAGE RENDERING
-        // ════════════════════════════════════════════════════════
-        function sendMessage(text, disease) {
+        // ════════════════════════════════════════════════════
+        // REAL API CALLS
+        // ════════════════════════════════════════════════════
+        async function sendMessage(text, disease, intent) {
             addUserBubble(text);
-            setTimeout(() => { showTypingIndicator(); }, 300);
-            // Simulate assistant response after delay
-            const session = demoSessions.find(s => s.disease.toLowerCase() === (disease || '').toLowerCase());
-            const assistantMsg = session?.messages?.find(m => m.role === 'assistant') || getFallbackResponse(text, disease);
+            upsertSession(disease || text.substring(0, 35), text);
+            setTimeout(() => showTypingIndicator(), 200);
 
-            setTimeout(() => {
+            try {
+                setStatus('loading');
+                const res = await fetch(`${API_BASE}/chat/message`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text, sessionId, disease: disease || '', intent: intent || '', location: '' }),
+                });
+                const data = await res.json();
                 removeTypingIndicator();
-                addAssistantMessage(assistantMsg);
-            }, 2200);
+
+                if (!data.success) {
+                    addErrorBubble(data.error || 'Request failed.');
+                    setStatus('error');
+                    return;
+                }
+
+                // Sync sessionId from server
+                if (data.sessionId && data.sessionId !== sessionId) {
+                    sessionId = data.sessionId;
+                    localStorage.setItem(STORAGE_SESSION_KEY, sessionId);
+                }
+
+                const resp = data.response || {};
+                if (resp.context?.disease) { currentDisease = resp.context.disease; updateHeaderDisease(); updateChatChips(); }
+
+                addAssistantMessage({
+                    text: resp.text || '',
+                    pubs: resp.publications || [],
+                    trials: resp.clinicalTrials || [],
+                    sources: resp.sources || [],
+                });
+                setStatus('connected');
+            } catch (err) {
+                removeTypingIndicator();
+                addErrorBubble('Network error: ' + (err.message || 'Could not reach CuraLink server.'));
+                setStatus('error');
+            }
         }
 
-        function getFallbackResponse(query, disease) {
-            return {
-                role: 'assistant',
-                text: `Based on your query about **${disease || 'this topic'}**, I have searched through PubMed, OpenAlex, and ClinicalTrials.gov databases.\n\nThe research landscape shows active investigation in this area with multiple ongoing studies. For comprehensive and personalized medical guidance, please consult with a qualified healthcare professional.\n\n**Note:** This is a demo response. In the live application, CuraLink synthesizes real-time data from 3 medical research APIs.`,
-                pubs: [], trials: [], sources: []
-            };
+        async function loadHistory(sid) {
+            try {
+                const res = await fetch(`${API_BASE}/chat/history/${sid}`);
+                const data = await res.json();
+                if (data.success && data.messages?.length > 0) {
+                    clearChat();
+                    data.messages.forEach(msg => {
+                        if (msg.role === 'user') addUserBubble(msg.content);
+                        else if (msg.role === 'assistant') {
+                            addAssistantMessageInstant({
+                                text: msg.content || '',
+                                pubs: msg.publications || [],
+                                trials: msg.clinicalTrials || [],
+                                sources: msg.sources || [],
+                            });
+                        }
+                    });
+                    if (data.context?.disease) { currentDisease = data.context.disease; updateHeaderDisease(); updateChatChips(); }
+                    scrollToBottom();
+                }
+            } catch (e) { console.error('[History]', e); }
         }
 
+        function setStatus(state) {
+            const dot = document.getElementById('statusDot');
+            const label = document.getElementById('statusLabel');
+            if (state === 'loading') { dot.className = 'w-1.5 h-1.5 rounded-full bg-primary animate-pulse'; label.textContent = 'Analyzing'; label.className = 'text-primary font-body text-[10px] tracking-wider uppercase'; }
+            else if (state === 'error') { dot.className = 'w-1.5 h-1.5 rounded-full bg-error'; label.textContent = 'Error'; label.className = 'text-error font-body text-[10px] tracking-wider uppercase'; }
+            else { dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500'; label.textContent = 'Connected'; label.className = 'text-emerald-500 font-body text-[10px] tracking-wider uppercase'; }
+        }
+
+        // ════════════════════════════════════════════════════
+        // MESSAGE RENDERING
+        // ════════════════════════════════════════════════════
         function addUserBubble(text) {
             const feed = document.getElementById('chatFeed');
             const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const div = document.createElement('div');
             div.className = 'flex flex-col items-end w-full anim-slide-right';
-            div.innerHTML = `
-    <div class="max-w-2xl bg-surface-container-high/50 px-6 py-4 rounded-2xl rounded-tr-sm border border-outline-variant/10 ghost-shadow">
-      <p class="font-headline italic text-base text-primary-fixed-dim leading-relaxed">"${escapeHtml(text)}"</p>
-    </div>
-    <span class="text-[10px] text-tertiary/40 mt-1.5 mr-2 font-body">${now}</span>`;
-            feed.appendChild(div);
-            scrollToBottom();
+            div.innerHTML = `<div class="max-w-2xl bg-surface-container-high/50 px-6 py-4 rounded-2xl rounded-tr-sm border border-outline-variant/10 ghost-shadow"><p class="font-headline italic text-base text-primary-fixed-dim leading-relaxed">"${escapeHtml(text)}"</p></div><span class="text-[10px] text-tertiary/40 mt-1.5 mr-2 font-body">${now}</span>`;
+            feed.appendChild(div); scrollToBottom();
         }
 
         function showTypingIndicator() {
-            const feed = document.getElementById('chatFeed');
-            const div = document.createElement('div');
-            div.id = 'typingIndicator';
-            div.className = 'flex items-center gap-3 anim-fade-up';
-            div.innerHTML = `
-    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 flex-shrink-0">
-      <span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <div class="flex gap-1">
-        <span class="w-1.5 h-1.5 rounded-full bg-primary" style="animation:dotBounce 1.4s ease-in-out infinite;animation-delay:0ms"></span>
-        <span class="w-1.5 h-1.5 rounded-full bg-primary" style="animation:dotBounce 1.4s ease-in-out 0.15s infinite"></span>
-        <span class="w-1.5 h-1.5 rounded-full bg-primary" style="animation:dotBounce 1.4s ease-in-out 0.3s infinite"></span>
-      </div>
-      <span class="text-xs font-body text-tertiary italic">Curating sources...</span>
-    </div>`;
-            feed.appendChild(div);
-            scrollToBottom();
+            const feed = document.getElementById('chatFeed'); const div = document.createElement('div');
+            div.id = 'typingIndicator'; div.className = 'flex items-center gap-3 anim-fade-up';
+            div.innerHTML = `<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 flex-shrink-0"><span class="material-symbols-outlined text-primary text-sm">auto_awesome</span></div><div class="flex items-center gap-2"><div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary" style="animation:dotBounce 1.4s ease-in-out infinite"></span><span class="w-1.5 h-1.5 rounded-full bg-primary" style="animation:dotBounce 1.4s ease-in-out 0.15s infinite"></span><span class="w-1.5 h-1.5 rounded-full bg-primary" style="animation:dotBounce 1.4s ease-in-out 0.3s infinite"></span></div><span class="text-xs font-body text-tertiary italic">Curating sources...</span></div>`;
+            feed.appendChild(div); scrollToBottom();
         }
+        function removeTypingIndicator() { document.getElementById('typingIndicator')?.remove(); }
 
-        function removeTypingIndicator() {
-            document.getElementById('typingIndicator')?.remove();
+        function addErrorBubble(text) {
+            const feed = document.getElementById('chatFeed'); const div = document.createElement('div');
+            div.className = 'flex justify-center anim-fade-up';
+            div.innerHTML = `<div class="flex items-center gap-2 px-5 py-3 rounded-lg max-w-md text-sm bg-error/10 border border-error/25 text-error"><span class="material-symbols-outlined text-base">error</span><span>${escapeHtml(text)}</span></div>`;
+            feed.appendChild(div); scrollToBottom();
         }
 
         function addAssistantMessage(msg) {
             const feed = document.getElementById('chatFeed');
             const container = document.createElement('div');
             container.className = 'flex flex-col items-start w-full gap-4 anim-fade-up';
-
-            // Label
-            const label = document.createElement('div');
-            label.className = 'flex items-center gap-2';
-            label.innerHTML = `
-    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-      <span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
-    </div>
-    <span class="text-primary font-body text-[10px] tracking-widest uppercase font-semibold">CuraLink</span>`;
-            container.appendChild(label);
-
-            // Text container
+            container.innerHTML = `<div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20"><span class="material-symbols-outlined text-primary text-sm">auto_awesome</span></div><span class="text-primary font-body text-[10px] tracking-widest uppercase font-semibold">CuraLink</span></div>`;
             const textDiv = document.createElement('div');
             textDiv.className = 'max-w-3xl pl-10';
             const textP = document.createElement('div');
@@ -772,98 +649,101 @@
             feed.appendChild(container);
             scrollToBottom();
 
-            // Typewriter
-            typewriter(textP, msg.text, 10, () => {
-                // After text done, show cards
-                const hasPubs = msg.pubs?.length > 0;
-                const hasTrials = msg.trials?.length > 0;
-                const hasSources = msg.sources?.length > 0;
-                if (!hasPubs && !hasTrials && !hasSources) return;
-
-                const tabSection = document.createElement('div');
-                tabSection.className = 'mt-6 border-t border-surface-container-low pt-4 anim-fade-up';
-
-                // Tabs
-                const tabBar = document.createElement('div');
-                tabBar.className = 'flex gap-0 border-b border-surface-container-low mb-5';
-                const tabs = [];
-                if (hasPubs) tabs.push({ key: 'research', label: `Research (${msg.pubs.length})` });
-                if (hasTrials) tabs.push({ key: 'trials', label: `Trials (${msg.trials.length})` });
-                if (hasSources) tabs.push({ key: 'sources', label: 'Sources' });
-
-                tabs.forEach((t, i) => {
-                    const btn = document.createElement('button');
-                    btn.className = `px-4 py-2 text-xs font-body font-medium transition-colors duration-200 -mb-px ${i === 0 ? 'tab-active' : 'tab-inactive'}`;
-                    btn.textContent = t.label;
-                    btn.dataset.tab = t.key;
-                    btn.onclick = () => switchTabInSection(tabSection, t.key, tabs);
-                    tabBar.appendChild(btn);
-                });
-                tabSection.appendChild(tabBar);
-
-                // Content
-                const content = document.createElement('div');
-                content.dataset.tabContent = 'true';
-                tabSection.appendChild(content);
-                textDiv.appendChild(tabSection);
-
-                // Render first tab
-                if (tabs.length > 0) renderTabContent(content, tabs[0].key, msg);
+            const speed = msg.text.length > 800 ? 2 : 10;
+            typewriter(textP, msg.text, speed, () => {
+                renderTabs(textDiv, msg);
                 scrollToBottom();
             });
         }
 
-        function switchTabInSection(section, key, tabs) {
-            section.querySelectorAll('button[data-tab]').forEach(btn => {
-                btn.className = `px-4 py-2 text-xs font-body font-medium transition-colors duration-200 -mb-px ${btn.dataset.tab === key ? 'tab-active' : 'tab-inactive'}`;
+        function addAssistantMessageInstant(msg) {
+            const feed = document.getElementById('chatFeed');
+            const container = document.createElement('div');
+            container.className = 'flex flex-col items-start w-full gap-4';
+            container.innerHTML = `<div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20"><span class="material-symbols-outlined text-primary text-sm">auto_awesome</span></div><span class="text-primary font-body text-[10px] tracking-widest uppercase font-semibold">CuraLink</span></div>`;
+            const textDiv = document.createElement('div');
+            textDiv.className = 'max-w-3xl pl-10';
+            textDiv.innerHTML = `<div class="font-body text-on-surface text-sm leading-relaxed mb-4">${formatMarkdown(msg.text)}</div>`;
+            renderTabs(textDiv, msg);
+            container.appendChild(textDiv);
+            feed.appendChild(container);
+        }
+
+        // ════════════════════════════════════════════════════
+        // TABS + CARDS
+        // ════════════════════════════════════════════════════
+        function renderTabs(parent, msg) {
+            const hasPubs = msg.pubs?.length > 0, hasTrials = msg.trials?.length > 0, hasSources = msg.sources?.length > 0;
+            if (!hasPubs && !hasTrials && !hasSources) return;
+
+            const section = document.createElement('div');
+            section.className = 'mt-6 border-t border-surface-container-low pt-4 anim-fade-up';
+            const bar = document.createElement('div');
+            bar.className = 'flex gap-0 border-b border-surface-container-low mb-5';
+            const tabs = [];
+            if (hasPubs) tabs.push({ key: 'research', label: `Research (${msg.pubs.length})` });
+            if (hasTrials) tabs.push({ key: 'trials', label: `Trials (${msg.trials.length})` });
+            if (hasSources) tabs.push({ key: 'sources', label: 'Sources' });
+
+            tabs.forEach((t, i) => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 text-xs font-body font-medium transition-colors duration-200 -mb-px ${i === 0 ? 'tab-active' : 'tab-inactive'}`;
+                btn.textContent = t.label; btn.dataset.tab = t.key;
+                btn.onclick = () => {
+                    section.querySelectorAll('button[data-tab]').forEach(b => b.className = `px-4 py-2 text-xs font-body font-medium transition-colors duration-200 -mb-px ${b.dataset.tab === t.key ? 'tab-active' : 'tab-inactive'}`);
+                    renderTabContent(content, t.key, msg);
+                };
+                bar.appendChild(btn);
             });
-            const content = section.querySelector('[data-tab-content]');
-            const msg = demoSessions[activeSessionIdx]?.messages?.find(m => m.role === 'assistant') || { pubs: [], trials: [], sources: [] };
-            renderTabContent(content, key, msg);
+            section.appendChild(bar);
+            const content = document.createElement('div'); content.dataset.tabContent = 'true';
+            section.appendChild(content); parent.appendChild(section);
+            if (tabs.length > 0) renderTabContent(content, tabs[0].key, msg);
         }
 
         function renderTabContent(container, tab, msg) {
             container.innerHTML = '';
             if (tab === 'research') {
                 (msg.pubs || []).forEach((pub, i) => {
+                    const color = pub.source === 'PubMed' ? '#2e5b4f' : pub.source === 'OpenAlex' ? '#2a3a5c' : '#c8a96e';
                     const card = document.createElement('div');
                     card.className = 'relative bg-surface-container rounded-lg p-5 overflow-hidden card-hover mb-3 anim-fade-up group cursor-pointer';
                     card.style.animationDelay = `${i * 80}ms`;
+                    const authors = Array.isArray(pub.authors) ? pub.authors.slice(0, 2).join(', ') + (pub.authors.length > 2 ? ' et al.' : '') : pub.authors || 'Unknown';
                     card.innerHTML = `
-        <div class="absolute left-0 top-0 bottom-0 w-1" style="background:${pub.color}"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-1" style="background:${color}"></div>
         <div class="ml-3">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[10px] font-body uppercase tracking-wider px-2 py-0.5 rounded" style="background:${pub.color}15;color:${pub.color}">${pub.source}</span>
-            <span class="text-[10px] font-mono text-tertiary">${pub.year}</span>
+            <span class="text-[10px] font-body uppercase tracking-wider px-2 py-0.5 rounded" style="background:${color}15;color:${color}">${pub.source || 'Source'}</span>
+            <span class="text-[10px] font-mono text-tertiary">${pub.year || ''}</span>
           </div>
-          <h4 class="font-headline text-sm text-on-surface mb-1 leading-snug group-hover:text-primary transition-colors line-clamp-2">${pub.title}</h4>
-          <p class="text-tertiary font-body text-[11px] mb-2">${pub.authors} · ${pub.journal}</p>
-          <p class="text-on-surface-variant font-body text-[11px] leading-relaxed line-clamp-2 mb-3">${pub.abstract}</p>
-          <span class="inline-flex items-center gap-1 text-primary text-[11px] font-body font-medium">Read Paper <span class="material-symbols-outlined text-xs transition-transform group-hover:translate-x-1">arrow_forward</span></span>
+          <h4 class="font-headline text-sm text-on-surface mb-1 leading-snug group-hover:text-primary transition-colors line-clamp-2">${escapeHtml(pub.title || '')}</h4>
+          <p class="text-tertiary font-body text-[11px] mb-2">${escapeHtml(authors)}</p>
+          <p class="text-on-surface-variant font-body text-[11px] leading-relaxed line-clamp-2 mb-3">${escapeHtml(pub.abstract || '')}</p>
+          ${pub.url ? `<a href="${pub.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-primary text-[11px] font-body font-medium hover:underline">Read Paper <span class="material-symbols-outlined text-xs transition-transform group-hover:translate-x-1">arrow_forward</span></a>` : ''}
         </div>`;
                     container.appendChild(card);
                 });
             } else if (tab === 'trials') {
                 (msg.trials || []).forEach((trial, i) => {
-                    const isRecruiting = trial.status === 'Recruiting';
+                    const isRecruiting = trial.status === 'RECRUITING' || trial.status === 'Recruiting';
                     const card = document.createElement('div');
                     card.className = 'relative bg-surface-container rounded-lg p-5 overflow-hidden card-hover mb-3 anim-fade-up group cursor-pointer';
                     card.style.animationDelay = `${i * 80}ms`;
                     card.innerHTML = `
-        <div class="absolute left-0 top-0 bottom-0 w-1" style="background:${trial.color}"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#8c4a5c]"></div>
         <div class="ml-3">
           <div class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] font-body uppercase tracking-wider px-2 py-0.5 rounded" style="background:${trial.color}15;color:${trial.color}">ClinicalTrials.gov</span>
+            <span class="text-[10px] font-body text-[#8c4a5c] uppercase tracking-wider bg-[#8c4a5c]/10 px-2 py-0.5 rounded">ClinicalTrials.gov</span>
             <div class="flex items-center gap-1 bg-surface-container-low px-2 py-0.5 rounded-full border border-outline-variant/10">
               <span class="w-1.5 h-1.5 rounded-full ${isRecruiting ? 'bg-emerald-500 animate-pulse' : 'bg-tertiary'}"></span>
-              <span class="text-[9px] text-tertiary uppercase tracking-wider">${trial.status}</span>
+              <span class="text-[9px] text-tertiary uppercase tracking-wider">${trial.status || 'Unknown'}</span>
             </div>
-            <span class="text-[10px] font-mono text-tertiary ml-auto">${trial.phase}</span>
           </div>
-          <h4 class="font-headline text-sm text-on-surface mb-1 leading-snug group-hover:text-primary transition-colors line-clamp-2">${trial.title}</h4>
-          <p class="text-tertiary font-body text-[11px] mb-2">${trial.sponsor} · ${trial.nct}</p>
-          <p class="text-on-surface-variant font-body text-[11px] mb-3"><span class="material-symbols-outlined text-xs align-middle mr-1">location_on</span>${trial.location}</p>
-          <span class="inline-flex items-center gap-1 text-primary text-[11px] font-body font-medium">View Trial <span class="material-symbols-outlined text-xs transition-transform group-hover:translate-x-1">arrow_forward</span></span>
+          <h4 class="font-headline text-sm text-on-surface mb-1 leading-snug group-hover:text-primary transition-colors line-clamp-2">${escapeHtml(trial.title || '')}</h4>
+          <p class="text-tertiary font-body text-[11px] mb-2">${escapeHtml(trial.sponsor || '')} ${trial.nctId ? '· ' + trial.nctId : ''}</p>
+          ${trial.location && trial.location !== 'Location not specified' ? `<p class="text-on-surface-variant font-body text-[11px] mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-xs text-tertiary">location_on</span>${escapeHtml(trial.location)}</p>` : ''}
+          ${trial.url ? `<a href="${trial.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-primary text-[11px] font-body font-medium hover:underline">View Trial <span class="material-symbols-outlined text-xs transition-transform group-hover:translate-x-1">arrow_forward</span></a>` : ''}
         </div>`;
                     container.appendChild(card);
                 });
@@ -879,145 +759,65 @@
             scrollToBottom();
         }
 
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
         // TYPEWRITER
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
         function typewriter(el, text, speed, onComplete) {
-            let idx = 0;
-            const formatted = formatMarkdown(text);
-            el.innerHTML = '';
-            const cursor = document.createElement('span');
-            cursor.className = 'cursor-blink';
-
+            let idx = 0; el.innerHTML = '';
+            const cursor = document.createElement('span'); cursor.className = 'cursor-blink';
             function tick() {
-                if (idx >= formatted.length) {
-                    cursor.remove();
-                    if (onComplete) onComplete();
-                    return;
-                }
-                // Add chars in small chunks for speed
-                const chunk = formatted.slice(idx, idx + 2);
-                idx += 2;
-                // Parse incrementally
-                el.innerHTML = formatMarkdown(text.slice(0, Math.min(idx, text.length)));
-                el.appendChild(cursor);
-                scrollToBottom();
-                setTimeout(tick, speed);
+                if (idx >= text.length) { cursor.remove(); el.innerHTML = formatMarkdown(text); if (onComplete) onComplete(); return; }
+                idx += 2; el.innerHTML = formatMarkdown(text.slice(0, Math.min(idx, text.length))); el.appendChild(cursor); scrollToBottom(); setTimeout(tick, speed);
             }
             tick();
         }
 
         function formatMarkdown(text) {
-            return text
-                .replace(/\*\*(.+?)\*\*/g, '<strong class="text-on-surface font-semibold">$1</strong>')
-                .replace(/\n- /g, '<br>• ')
-                .replace(/\n\n/g, '<br><br>')
-                .replace(/\n/g, '<br>');
+            return text.replace(/\*\*(.+?)\*\*/g, '<strong class="text-on-surface font-semibold">$1</strong>').replace(/\n- /g, '<br>• ').replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
         }
 
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
         // SIDEBAR SESSIONS
-        // ════════════════════════════════════════════════════════
+        // ════════════════════════════════════════════════════
         function renderSessions() {
-            const list = document.getElementById('sessionList');
-            list.innerHTML = '';
-            demoSessions.forEach((s, i) => {
+            const list = document.getElementById('sessionList'); list.innerHTML = '';
+            const sessions = getSessions();
+            if (!sessions.length) {
+                list.innerHTML = `<div class="flex flex-col items-center py-12 px-4"><span class="material-symbols-outlined text-3xl text-tertiary/30">menu_book</span><p class="text-xs mt-3 text-center text-tertiary/40">No sessions yet.<br>Start a research query.</p></div>`;
+                return;
+            }
+            sessions.forEach(s => {
+                const isActive = s.id === sessionId;
                 const btn = document.createElement('button');
-                const isActive = i === activeSessionIdx;
-                btn.className = `w-full text-left px-4 py-2.5 rounded-lg transition-all duration-200 ${isActive
-                        ? 'bg-primary/5 border-l-2 border-primary ghost-shadow'
-                        : 'border-l-2 border-transparent hover:bg-surface-container hover:border-primary/40'
-                    }`;
-                btn.innerHTML = `<p class="text-sm font-body ${isActive ? 'text-primary font-semibold' : 'text-on-surface-variant'} truncate">${s.title}</p>
-      <p class="text-[10px] text-tertiary truncate mt-0.5">${s.messages[0]?.text?.substring(0, 45) || ''}...</p>`;
-                btn.onclick = () => switchSession(i);
+                btn.className = `w-full text-left px-4 py-2.5 rounded-lg transition-all duration-200 ${isActive ? 'bg-primary/5 border-l-2 border-primary ghost-shadow' : 'border-l-2 border-transparent hover:bg-surface-container hover:border-primary/40'}`;
+                btn.innerHTML = `<p class="text-sm font-body ${isActive ? 'text-primary font-semibold' : 'text-on-surface-variant'} truncate">${escapeHtml(s.title)}</p><p class="text-[10px] text-tertiary truncate mt-0.5">${escapeHtml((s.lastMessage || '').substring(0, 45))}${(s.lastMessage || '').length > 45 ? '...' : ''}</p>`;
+                btn.onclick = () => switchSession(s.id);
                 list.appendChild(btn);
             });
         }
 
-        function switchSession(idx) {
-            activeSessionIdx = idx;
+        function switchSession(sid) {
+            if (sid === sessionId) return;
+            sessionId = sid; localStorage.setItem(STORAGE_SESSION_KEY, sid);
             renderSessions();
-            const session = demoSessions[idx];
-            currentDisease = session.disease;
-
-            // Update header
-            const hd = document.getElementById('headerDisease');
-            hd.classList.remove('hidden');
-            hd.querySelector('span').textContent = session.disease;
-
-            // Fade out feed, then repopulate
             const feed = document.getElementById('chatFeed');
-            feed.style.opacity = '0';
-            feed.style.transition = 'opacity 0.2s ease';
-
+            feed.style.opacity = '0'; feed.style.transition = 'opacity 0.2s ease';
             setTimeout(() => {
-                feed.innerHTML = '';
-                session.messages.forEach(msg => {
-                    if (msg.role === 'user') addUserBubble(msg.text);
-                    else addAssistantMessageInstant(msg);
-                });
-                feed.style.opacity = '1';
-                scrollToBottom();
+                loadHistory(sid).then(() => { feed.style.opacity = '1'; scrollToBottom(); });
             }, 200);
         }
 
-        function addAssistantMessageInstant(msg) {
-            const feed = document.getElementById('chatFeed');
-            const container = document.createElement('div');
-            container.className = 'flex flex-col items-start w-full gap-4 anim-fade-up';
-            container.innerHTML = `
-    <div class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-        <span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
-      </div>
-      <span class="text-primary font-body text-[10px] tracking-widest uppercase font-semibold">CuraLink</span>
-    </div>`;
-            const textDiv = document.createElement('div');
-            textDiv.className = 'max-w-3xl pl-10';
-            textDiv.innerHTML = `<div class="font-body text-on-surface text-sm leading-relaxed mb-4">${formatMarkdown(msg.text)}</div>`;
+        function escapeHtml(str) { if (!str) return ''; const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
 
-            // Cards immediately
-            const hasPubs = msg.pubs?.length > 0;
-            const hasTrials = msg.trials?.length > 0;
-            const hasSources = msg.sources?.length > 0;
-            if (hasPubs || hasTrials || hasSources) {
-                const tabSection = document.createElement('div');
-                tabSection.className = 'mt-4 border-t border-surface-container-low pt-4';
-                const tabBar = document.createElement('div');
-                tabBar.className = 'flex gap-0 border-b border-surface-container-low mb-5';
-                const tabs = [];
-                if (hasPubs) tabs.push({ key: 'research', label: `Research (${msg.pubs.length})` });
-                if (hasTrials) tabs.push({ key: 'trials', label: `Trials (${msg.trials.length})` });
-                if (hasSources) tabs.push({ key: 'sources', label: 'Sources' });
-                tabs.forEach((t, i) => {
-                    const btn = document.createElement('button');
-                    btn.className = `px-4 py-2 text-xs font-body font-medium transition-colors -mb-px ${i === 0 ? 'tab-active' : 'tab-inactive'}`;
-                    btn.textContent = t.label;
-                    btn.dataset.tab = t.key;
-                    btn.onclick = () => {
-                        tabSection.querySelectorAll('button[data-tab]').forEach(b => b.className = `px-4 py-2 text-xs font-body font-medium transition-colors -mb-px ${b.dataset.tab === t.key ? 'tab-active' : 'tab-inactive'}`);
-                        renderTabContent(content, t.key, msg);
-                    };
-                    tabBar.appendChild(btn);
-                });
-                tabSection.appendChild(tabBar);
-                const content = document.createElement('div');
-                content.dataset.tabContent = 'true';
-                tabSection.appendChild(content);
-                textDiv.appendChild(tabSection);
-                if (tabs.length > 0) renderTabContent(content, tabs[0].key, msg);
+        // ════════════════════════════════════════════════════
+        // ON LOAD — check if returning session exists
+        // ════════════════════════════════════════════════════
+        window.addEventListener('DOMContentLoaded', () => {
+            const sessions = getSessions();
+            if (sessions.length > 0 && sessions[0].id === sessionId) {
+                // User has active session — stay on landing for fresh start
             }
-
-            container.appendChild(textDiv);
-            feed.appendChild(container);
-        }
-
-        function escapeHtml(str) {
-            const d = document.createElement('div');
-            d.textContent = str;
-            return d.innerHTML;
-        }
+        });
     </script>
 </body>
 
