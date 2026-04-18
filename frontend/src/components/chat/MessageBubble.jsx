@@ -28,23 +28,33 @@ function AssistantBubble({ message }) {
     const trials = message.clinicalTrials || []
     const sources = message.sources || []
 
-    const [displayedText, setDisplayedText] = useState('')
-    const [done, setDone] = useState(false)
+    // ★ FIX: Use isNew flag instead of timestamp comparison
+    const shouldTypewrite = message.isNew === true && fullText.length > 0 && fullText.length <= 2000
+
+    const [displayedText, setDisplayedText] = useState(shouldTypewrite ? '' : fullText)
+    const [done, setDone] = useState(!shouldTypewrite)
     const idxRef = useRef(0)
 
     useEffect(() => {
-        if (!fullText) { setDone(true); return }
-        const age = Date.now() - new Date(message.timestamp).getTime()
-        if (age > 5000 || fullText.length > 800) { setDisplayedText(fullText); setDone(true); return }
+        if (!shouldTypewrite) { setDisplayedText(fullText); setDone(true); return }
 
-        idxRef.current = 0; setDisplayedText(''); setDone(false)
+        idxRef.current = 0
+        setDisplayedText('')
+        setDone(false)
+
         const iv = setInterval(() => {
             idxRef.current += 2
-            if (idxRef.current >= fullText.length) { setDisplayedText(fullText); setDone(true); clearInterval(iv) }
-            else setDisplayedText(fullText.slice(0, idxRef.current))
+            if (idxRef.current >= fullText.length) {
+                setDisplayedText(fullText)
+                setDone(true)
+                clearInterval(iv)
+            } else {
+                setDisplayedText(fullText.slice(0, idxRef.current))
+            }
         }, 10)
+
         return () => clearInterval(iv)
-    }, [fullText]) // eslint-disable-line react-hooks/exhaustive-deps
+    }, [fullText, shouldTypewrite])
 
     const hasTabs = pubs.length > 0 || trials.length > 0 || sources.length > 0
     const tabs = []
@@ -70,7 +80,7 @@ function AssistantBubble({ message }) {
                     {!done && <span className="cursor-blink" />}
                 </div>
 
-                {/* Tabs */}
+                {/* Tabs — show after typewriter finishes */}
                 {done && hasTabs && (
                     <div className="mt-6 border-t border-surface-low pt-4 opacity-0 animate-fade-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
                         <div className="flex gap-0 border-b border-surface-low mb-5">
@@ -78,7 +88,9 @@ function AssistantBubble({ message }) {
                                 <button
                                     key={t.key}
                                     onClick={() => setActiveTab(t.key)}
-                                    className={`px-4 py-2 text-xs font-body font-medium transition-colors duration-200 -mb-px ${activeTab === t.key ? 'text-primary border-b-2 border-primary' : 'text-tertiary hover:text-on-surface-var border-b-2 border-transparent'
+                                    className={`px-4 py-2 text-xs font-body font-medium transition-colors duration-200 -mb-px ${activeTab === t.key
+                                            ? 'text-primary border-b-2 border-primary'
+                                            : 'text-tertiary hover:text-on-surface-var border-b-2 border-transparent'
                                         }`}
                                 >
                                     {t.label}
@@ -86,12 +98,8 @@ function AssistantBubble({ message }) {
                             ))}
                         </div>
 
-                        {activeTab === 'research' && pubs.map((pub, i) => (
-                            <ResearchCard key={i} pub={pub} index={i} />
-                        ))}
-                        {activeTab === 'trials' && trials.map((trial, i) => (
-                            <TrialCard key={i} trial={trial} index={i} />
-                        ))}
+                        {activeTab === 'research' && pubs.map((pub, i) => <ResearchCard key={i} pub={pub} index={i} />)}
+                        {activeTab === 'trials' && trials.map((trial, i) => <TrialCard key={i} trial={trial} index={i} />)}
                         {activeTab === 'sources' && (
                             <div className="space-y-2">
                                 {sources.map((src, i) => (
@@ -104,11 +112,7 @@ function AssistantBubble({ message }) {
                     </div>
                 )}
 
-                {done && (
-                    <div className="mt-3">
-                        <span className="text-[10px] text-tertiary/40 font-body">{fmtTime(message.timestamp)}</span>
-                    </div>
-                )}
+                {done && <span className="block mt-3 text-[10px] text-tertiary/40 font-body">{fmtTime(message.timestamp)}</span>}
             </div>
         </div>
     )
