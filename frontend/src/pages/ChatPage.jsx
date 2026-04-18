@@ -24,7 +24,7 @@ export default function ChatPage() {
         sendMessage, clearHistory, startNewSession, loadHistory,
     } = useChat();
 
-    const { upsertSession, setActiveSession } = useChatContext();
+    const { activeSessionId, upsertSession, setActiveSession } = useChatContext();
     const bottomRef = useRef(null);
     const feedRef = useRef(null);
 
@@ -32,6 +32,13 @@ export default function ChatPage() {
     useEffect(() => {
         bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages, isLoading]);
+
+    // Reload messages when activeSessionId changes (sidebar click)
+    useEffect(() => {
+        if (activeSessionId && activeSessionId !== sessionId) {
+            loadHistory(activeSessionId);
+        }
+    }, [activeSessionId]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // Track last expanded query for header
     const lastAssistant = [...messages].reverse().find((m) => m.role === 'assistant');
@@ -54,7 +61,6 @@ export default function ChatPage() {
     // Handle session switch
     const handleSelectSession = useCallback((sid) => {
         if (sid !== sessionId) {
-            // For now, reload page with new session (simplified)
             setActiveSession(sid);
         }
     }, [sessionId, setActiveSession]);

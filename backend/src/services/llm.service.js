@@ -10,7 +10,7 @@ const { truncateText, formatAuthors } = require('../utils/helpers');
 
 const HF_TOKEN = process.env.HUGGINGFACE_API_TOKEN;
 const HF_MODEL = process.env.HUGGINGFACE_MODEL || 'mistralai/Mistral-7B-Instruct-v0.2';
-const HF_API_URL = `https://api-inference.huggingface.co/models/${HF_MODEL}`;
+const HF_API_URL = `https://api-inference.huggingface.co/models/HuggingFaceH4/zephyr-7b-beta`;
 
 /**
  * Generate a structured medical research response using the LLM.
@@ -159,28 +159,33 @@ Be specific, cite the sources, avoid hallucination. Base everything only on the 
  */
 function buildFallbackResponse({ disease, publications, clinicalTrials }) {
     const parts = [];
-    parts.push(`## Research Summary for: ${disease || 'your query'}\n`);
-    parts.push('*Note: AI synthesis is temporarily unavailable. Showing raw research data.*\n');
+    parts.push(`## Research Summary: ${disease || 'Your Query'}\n`);
 
     if (publications?.length > 0) {
-        parts.push('### Key Publications');
+        parts.push('### Key Publications\n');
         publications.slice(0, 5).forEach((p, i) => {
-            parts.push(`${i + 1}. **${p.title}** (${p.year || 'n.d.'}) — ${formatAuthors(p.authors)}`);
-            parts.push(`   ${truncateText(p.abstract, 150)}`);
-            parts.push(`   [Read more](${p.url})\n`);
+            const authors = formatAuthors(p.authors);
+            parts.push(`**${i + 1}. ${p.title}** (${p.year || 'n.d.'}) — ${authors}`);
+            parts.push(`${truncateText(p.abstract, 200)}`);
+            parts.push(`[Read full paper](${p.url})\n`);
         });
+    } else {
+        parts.push('No publications found for this query.\n');
     }
 
     if (clinicalTrials?.length > 0) {
-        parts.push('### Active Clinical Trials');
-        clinicalTrials.slice(0, 3).forEach((t, i) => {
-            parts.push(`${i + 1}. **${t.title}** — Status: ${t.status}`);
-            parts.push(`   Location: ${t.location} | Contact: ${t.contact}`);
-            parts.push(`   [View trial](${t.url})\n`);
+        parts.push('### Active Clinical Trials\n');
+        clinicalTrials.slice(0, 5).forEach((t, i) => {
+            parts.push(`**${i + 1}. ${t.title}**`);
+            parts.push(`- Status: ${t.status}`);
+            if (t.location && t.location !== 'Location not specified') parts.push(`- Location: ${t.location}`);
+            if (t.contact && t.contact !== 'Contact not available') parts.push(`- Contact: ${t.contact}`);
+            parts.push(`[View trial details](${t.url})\n`);
         });
     }
 
-    parts.push('\n⚠️ **Disclaimer:** This information is for research purposes only. Always consult a qualified healthcare professional.');
+    parts.push('---\n');
+    parts.push('**Disclaimer:** This information is for research purposes only. Always consult a qualified healthcare professional before making medical decisions.');
 
     return parts.join('\n');
 }

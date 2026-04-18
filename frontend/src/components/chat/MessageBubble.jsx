@@ -1,8 +1,4 @@
-/**
- * CuraLink — MessageBubble
- * Renders user, assistant, and error messages with tabs for research data.
- */
-import { useState } from 'react';
+import { useState, useEffect, useRef as useRefHook } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { AlertCircle } from 'lucide-react';
 import ResearchCard from './ResearchCard';
@@ -43,8 +39,44 @@ function UserBubble({ content, timestamp }) {
     );
 }
 
-/* ─── Assistant Message ──────────────────────────────── */
+/* ─── Assistant Message with Typewriter ──────────────── */
 function AssistantBubble({ message }) {
+    const fullText = message.content || '';
+    const [displayedText, setDisplayedText] = useState('');
+    const [isTypingDone, setIsTypingDone] = useState(false);
+    const indexRef = useRefHook(0);
+
+    useEffect(() => {
+        // If message was loaded from history, show immediately
+        if (!fullText) { setIsTypingDone(true); return; }
+
+        // Check if this is an old message (loaded from history)
+        const messageAge = Date.now() - new Date(message.timestamp).getTime();
+        if (messageAge > 5000) {
+            setDisplayedText(fullText);
+            setIsTypingDone(true);
+            return;
+        }
+
+        // Typewriter effect for new messages
+        indexRef.current = 0;
+        setDisplayedText('');
+        setIsTypingDone(false);
+
+        const interval = setInterval(() => {
+            indexRef.current += 1;
+            if (indexRef.current >= fullText.length) {
+                setDisplayedText(fullText);
+                setIsTypingDone(true);
+                clearInterval(interval);
+            } else {
+                setDisplayedText(fullText.slice(0, indexRef.current));
+            }
+        }, 8);
+
+        return () => clearInterval(interval);
+    }, [fullText]); // eslint-disable-line react-hooks/exhaustive-deps
+
     const hasPubs = message.publications?.length > 0;
     const hasTrials = message.clinicalTrials?.length > 0;
     const hasSources = message.sources?.length > 0;
@@ -65,14 +97,20 @@ function AssistantBubble({ message }) {
                 CuraLink
             </span>
 
-            {/* Main text */}
+            {/* Main text with typewriter */}
             <div className="prose-curalink">
-                <ReactMarkdown>{message.content || ''}</ReactMarkdown>
+                <ReactMarkdown>{displayedText}</ReactMarkdown>
+                {!isTypingDone && (
+                    <span
+                        className="inline-block w-0.5 h-4 ml-0.5 animate-pulse"
+                        style={{ backgroundColor: 'var(--accent-primary)', verticalAlign: 'text-bottom' }}
+                    />
+                )}
             </div>
 
-            {/* ─── Tabs ───────────────────────────────────── */}
-            {hasTabs && (
-                <div className="mt-4">
+            {/* ─── Tabs (show after typing done) ─────────── */}
+            {isTypingDone && hasTabs && (
+                <div className="mt-4 animate-fade-in">
                     <div className="flex gap-1 border-b" style={{ borderColor: 'var(--border-color)' }}>
                         {tabs.map((tab) => (
                             <button
@@ -121,11 +159,13 @@ function AssistantBubble({ message }) {
             )}
 
             {/* Timestamp */}
-            <div className="mt-2">
-                <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                    {formatTime(message.timestamp)}
-                </span>
-            </div>
+            {isTypingDone && (
+                <div className="mt-2">
+                    <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                        {formatTime(message.timestamp)}
+                    </span>
+                </div>
+            )}
         </div>
     );
 }
