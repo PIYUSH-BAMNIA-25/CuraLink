@@ -1,4 +1,8 @@
-import { useState, useEffect, useRef } from 'react'
+/**
+ * CuraLink — MessageBubble
+ * User quotes (italic Newsreader), Assistant with REAL typewriter, gold links, copy buttons.
+ */
+import { useState, useEffect, useRef, useCallback } from 'react'
 import ReactMarkdown from 'react-markdown'
 import ResearchCard from './ResearchCard'
 import TrialCard from './TrialCard'
@@ -9,59 +13,102 @@ export default function MessageBubble({ message }) {
     return <AssistantBubble message={message} />
 }
 
+/* ─── Copy Button Component ──────────── */
+function CopyBtn({ text, className = '' }) {
+    const [copied, setCopied] = useState(false)
+    const copy = async () => {
+        try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2000) }
+        catch { /* noop */ }
+    }
+    return (
+        <button onClick={copy} title="Copy to clipboard" className={`inline-flex items-center gap-1 text-[10px] font-body transition-all duration-200 ${copied ? 'text-emerald-500' : 'text-tertiary hover:text-primary'} ${className}`}>
+            {copied ? (
+                <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>Copied</>
+            ) : (
+                <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>Copy</>
+            )}
+        </button>
+    )
+}
+
 /* ─── User ─────────────────────────────── */
 function UserBubble({ content, timestamp }) {
     return (
         <div className="flex flex-col items-end w-full opacity-0 animate-slide-right" style={{ animationFillMode: 'forwards' }}>
-            <div className="max-w-2xl bg-surface-high/50 px-6 py-4 rounded-2xl rounded-tr-sm border border-outline-var/10 ghost-shadow">
-                <p className="font-headline italic text-base text-primary-dim leading-relaxed">"{content}"</p>
+            <div className="max-w-2xl bg-surface-high/50 px-6 py-4 rounded-2xl rounded-tr-sm border border-outline-var/10 ghost-shadow relative group">
+                <p className="font-headline italic text-base text-primary-dim leading-relaxed pr-8">"{content}"</p>
+                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <CopyBtn text={content} />
+                </div>
             </div>
             <span className="text-[10px] text-tertiary/40 mt-1.5 mr-2 font-body">{fmtTime(timestamp)}</span>
         </div>
     )
 }
 
-/* ─── Assistant with Typewriter ────────── */
+/* ─── Assistant with REAL Typewriter ───── */
 function AssistantBubble({ message }) {
     const fullText = message.content || ''
     const pubs = message.publications || []
     const trials = message.clinicalTrials || []
     const sources = message.sources || []
 
-    // ★ FIX: Use isNew flag instead of timestamp comparison
-    const shouldTypewrite = message.isNew === true && fullText.length > 0 && fullText.length <= 2000
+    // ★ ROBUST typewriter: use ref to track if we've already completed
+    const hasTyped = useRef(false)
+    const shouldAnimate = message.isNew === true && !hasTyped.current
 
-    const [displayedText, setDisplayedText] = useState(shouldTypewrite ? '' : fullText)
-    const [done, setDone] = useState(!shouldTypewrite)
-    const idxRef = useRef(0)
+    const [displayedText, setDisplayedText] = useState('')
+    const [done, setDone] = useState(false)
 
     useEffect(() => {
-        if (!shouldTypewrite) { setDisplayedText(fullText); setDone(true); return }
+        // Already typed once for this component instance
+        if (hasTyped.current) {
+            setDisplayedText(fullText)
+            setDone(true)
+            return
+        }
 
-        idxRef.current = 0
+        // Not a new message → show instantly
+        if (!message.isNew) {
+            setDisplayedText(fullText)
+            setDone(true)
+            hasTyped.current = true
+            return
+        }
+
+        // No text → done
+        if (!fullText) {
+            setDone(true)
+            hasTyped.current = true
+            return
+        }
+
+        // ★ TYPEWRITER: char by char
+        let idx = 0
         setDisplayedText('')
         setDone(false)
 
-        const iv = setInterval(() => {
-            idxRef.current += 2
-            if (idxRef.current >= fullText.length) {
+        const timer = setInterval(() => {
+            idx += 3 // 3 chars per tick
+            if (idx >= fullText.length) {
                 setDisplayedText(fullText)
                 setDone(true)
-                clearInterval(iv)
+                hasTyped.current = true
+                clearInterval(timer)
             } else {
-                setDisplayedText(fullText.slice(0, idxRef.current))
+                setDisplayedText(fullText.slice(0, idx))
             }
-        }, 10)
+        }, 12) // 12ms per tick = smooth typewriter
 
-        return () => clearInterval(iv)
-    }, [fullText, shouldTypewrite])
+        return () => clearInterval(timer)
+    }, [fullText, message.isNew])
 
     const hasTabs = pubs.length > 0 || trials.length > 0 || sources.length > 0
     const tabs = []
     if (pubs.length > 0) tabs.push({ key: 'research', label: `Research (${pubs.length})` })
     if (trials.length > 0) tabs.push({ key: 'trials', label: `Trials (${trials.length})` })
     if (sources.length > 0) tabs.push({ key: 'sources', label: 'Sources' })
-    const [activeTab, setActiveTab] = useState(tabs[0]?.key || '')
+    const [activeTab, setActiveTab] = useState(tabs[0]?.key || 'research')
 
     return (
         <div className="flex flex-col items-start w-full gap-4 opacity-0 animate-fade-up" style={{ animationFillMode: 'forwards' }}>
@@ -73,16 +120,34 @@ function AssistantBubble({ message }) {
                 <span className="text-primary font-body text-[10px] tracking-widest uppercase font-semibold">CuraLink</span>
             </div>
 
-            {/* Text */}
-            <div className="max-w-3xl pl-10">
-                <div className="font-body text-on-surface text-sm leading-relaxed prose prose-invert max-w-none prose-headings:font-headline prose-headings:text-on-surface prose-a:text-primary prose-strong:text-on-surface prose-p:text-on-surface-var">
-                    <ReactMarkdown>{displayedText}</ReactMarkdown>
+            {/* Text body */}
+            <div className="max-w-3xl pl-10 relative group/answer">
+                <div className="font-body text-on-surface text-sm leading-relaxed whitespace-pre-wrap">
+                    <ReactMarkdown
+                        components={{
+                            strong: ({ children }) => <strong className="text-on-surface font-semibold">{children}</strong>,
+                            a: ({ href, children }) => (
+                                <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">{children}</a>
+                            ),
+                            p: ({ children }) => <p className="mb-2 text-on-surface-var">{children}</p>,
+                            li: ({ children }) => <li className="text-on-surface-var ml-4 list-disc">{children}</li>,
+                        }}
+                    >
+                        {displayedText}
+                    </ReactMarkdown>
                     {!done && <span className="cursor-blink" />}
                 </div>
 
-                {/* Tabs — show after typewriter finishes */}
+                {/* Copy button for answer — appears on hover */}
+                {done && fullText && (
+                    <div className="absolute top-0 right-0 opacity-0 group-hover/answer:opacity-100 transition-opacity">
+                        <CopyBtn text={fullText} />
+                    </div>
+                )}
+
+                {/* ─── Tabs (appear after typewriter finishes) ──── */}
                 {done && hasTabs && (
-                    <div className="mt-6 border-t border-surface-low pt-4 opacity-0 animate-fade-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
+                    <div className="mt-6 border-t border-surface-low pt-4 opacity-0 animate-fade-up" style={{ animationDelay: '150ms', animationFillMode: 'forwards' }}>
                         <div className="flex gap-0 border-b border-surface-low mb-5">
                             {tabs.map(t => (
                                 <button
