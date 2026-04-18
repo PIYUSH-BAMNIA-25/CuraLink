@@ -1,91 +1,82 @@
-/**
- * CuraLink — ChatInput
- * Fixed bottom input with context chips, auto-resize textarea, send button.
- */
 import { useState, useRef, useEffect } from 'react'
-import { X } from 'lucide-react'
 
 export default function ChatInput({ onSend, isLoading, context }) {
     const [input, setInput] = useState('')
     const [disease, setDisease] = useState('')
     const [intent, setIntent] = useState('')
-    const textareaRef = useRef(null)
+    const taRef = useRef(null)
 
-    // Sync context from parent
     useEffect(() => {
         if (context?.disease && !disease) setDisease(context.disease)
         if (context?.intent && !intent) setIntent(context.intent)
     }, [context]) // eslint-disable-line react-hooks/exhaustive-deps
 
-    const handleAutoResize = (e) => {
-        e.target.style.height = 'auto'
-        e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px'
-    }
-
     const handleSend = () => {
         if (!input.trim() || isLoading) return
-        onSend(input.trim(), disease.trim(), intent.trim(), '')
+        onSend(input.trim(), disease.trim(), intent.trim())
         setInput('')
-        if (textareaRef.current) textareaRef.current.style.height = 'auto'
+        if (taRef.current) taRef.current.style.height = 'auto'
     }
 
-    const handleKeyDown = (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault()
-            handleSend()
-        }
+    const handleKey = (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend() }
+    }
+
+    const handleResize = (e) => {
+        e.target.style.height = 'auto'
+        e.target.style.height = Math.min(e.target.scrollHeight, 128) + 'px'
     }
 
     const canSend = input.trim().length > 0 && !isLoading
 
     return (
-        <div className="border-t border-border-warm bg-bg-secondary px-4 py-4">
-            <div className="max-w-3xl mx-auto">
+        <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-surface-lowest via-surface-lowest to-transparent">
+            <div className="max-w-3xl mx-auto relative group">
+                <div className="absolute inset-0 bg-primary/5 rounded-2xl blur-xl group-focus-within:bg-primary/10 transition-colors duration-500 -z-10" />
+
                 {/* Context chips */}
                 {(disease || intent) && (
-                    <div className="flex flex-wrap gap-2 mb-3">
+                    <div className="flex flex-wrap gap-2 mb-2">
                         {disease && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-accent-glow border border-accent-dim rounded-full text-accent text-[11px] font-body">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary text-[11px] font-body">
                                 {disease}
-                                <button onClick={() => setDisease('')} className="text-accent-dim hover:text-accent"><X size={10} /></button>
+                                <button onClick={() => setDisease('')} className="hover:text-on-surface text-primary/60">×</button>
                             </span>
                         )}
                         {intent && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-bg-tertiary border border-border-warm rounded-full text-text-muted text-[11px] font-body">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-cont border border-outline-var/20 rounded-full text-tertiary text-[11px] font-body">
                                 {intent.length > 25 ? intent.substring(0, 25) + '...' : intent}
-                                <button onClick={() => setIntent('')} className="text-text-faint hover:text-text-muted"><X size={10} /></button>
+                                <button onClick={() => setIntent('')} className="hover:text-on-surface text-tertiary/60">×</button>
                             </span>
                         )}
                     </div>
                 )}
 
-                {/* Input box */}
-                <div className="flex items-end gap-3 bg-bg-tertiary border border-border-warm rounded-xl px-4 py-3 gold-border-focus transition-all duration-200">
+                {/* Input */}
+                <div className="bg-surface-highest rounded-2xl p-2 flex items-end gap-2 border border-outline-var/15 ghost-shadow relative z-10 transition-shadow duration-300 gold-focus">
                     <textarea
-                        ref={textareaRef}
+                        ref={taRef}
                         value={input}
-                        onChange={e => setInput(e.target.value)}
-                        onInput={handleAutoResize}
-                        onKeyDown={handleKeyDown}
-                        placeholder="Ask about a condition, treatment, or research..."
+                        onChange={(e) => setInput(e.target.value)}
+                        onInput={handleResize}
+                        onKeyDown={handleKey}
+                        placeholder="Ask a follow-up question..."
                         rows={1}
                         disabled={isLoading}
-                        className="flex-1 bg-transparent text-text-warm font-body text-sm placeholder-text-faint resize-none outline-none leading-relaxed placeholder:italic"
-                        style={{ maxHeight: '120px', overflowY: 'auto' }}
+                        className="w-full bg-transparent border-none text-on-surface placeholder-tertiary focus:ring-0 resize-none font-body text-sm py-3 px-2 max-h-32 min-h-[44px] outline-none"
                     />
                     <button
                         onClick={handleSend}
                         disabled={!canSend}
-                        className="w-9 h-9 rounded-full bg-accent hover:bg-accent-dim disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0 transition-all duration-200 shadow-gold"
+                        className={`p-2.5 bg-primary text-on-primary rounded-xl hover:bg-primary-dim transition-all duration-200 flex items-center justify-center self-end mb-0.5 disabled:opacity-30 disabled:cursor-not-allowed ${canSend ? 'animate-gold-pulse' : ''}`}
                     >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F1117" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="12" y1="19" x2="12" y2="5" /><polyline points="5 12 12 5 19 12" />
                         </svg>
                     </button>
                 </div>
-
-                <p className="text-center text-text-faint text-[10px] font-body mt-2">
-                    CuraLink provides research information only. Always consult a medical professional.
+                <p className="text-center mt-2 text-[9px] font-body text-tertiary/40 uppercase tracking-widest">
+                    Responses are generated by AI and should be verified
                 </p>
             </div>
         </div>
