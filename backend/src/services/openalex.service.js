@@ -8,6 +8,23 @@ const CONSTANTS = require('../config/constants');
 
 const BASE_URL = process.env.OPENALEX_BASE_URL || 'https://api.openalex.org';
 
+/** Strip HTML tags and decode common entities */
+const stripHtml = (str) => {
+    if (!str) return '';
+    return str
+        .replace(/<[^>]*>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&rsquo;/g, "'")
+        .replace(/&lsquo;/g, "'")
+        .replace(/&rdquo;/g, '"')
+        .replace(/&ldquo;/g, '"')
+        .replace(/&nbsp;/g, ' ');
+};
+
 /**
  * Fetch publications from OpenAlex for a given query and disease.
  * @param {string} query — expanded search query
@@ -63,8 +80,8 @@ async function fetchPublications(query, disease) {
                     const url = doi || work?.id || '';
 
                     return {
-                        title,
-                        abstract,
+                        title: stripHtml(title),
+                        abstract: stripHtml(abstract),
                         authors,
                         year,
                         source: 'OpenAlex',

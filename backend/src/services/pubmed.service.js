@@ -11,6 +11,23 @@ const CONSTANTS = require('../config/constants');
 
 const BASE_URL = process.env.PUBMED_BASE_URL || 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
 
+/** Strip HTML tags and decode common entities */
+const stripHtml = (str) => {
+    if (!str) return '';
+    return str
+        .replace(/<[^>]*>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&rsquo;/g, "'")
+        .replace(/&lsquo;/g, "'")
+        .replace(/&rdquo;/g, '"')
+        .replace(/&ldquo;/g, '"')
+        .replace(/&nbsp;/g, ' ');
+};
+
 /**
  * Fetch publications from PubMed for a given query and disease.
  * @param {string} query — expanded search query
@@ -115,8 +132,8 @@ function extractArticles(parsed) {
                 );
 
                 return {
-                    title: typeof title === 'string' ? title : (title?._ || 'Untitled'),
-                    abstract: abstract || 'No abstract available.',
+                    title: stripHtml(typeof title === 'string' ? title : (title?._ || 'Untitled')),
+                    abstract: stripHtml(abstract) || 'No abstract available.',
                     authors,
                     year: year || null,
                     source: 'PubMed',

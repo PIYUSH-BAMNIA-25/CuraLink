@@ -80,9 +80,9 @@ export default function ChatPage({ initialQuery, onBack, isActive }) {
                 activeSessionId={sessionId}
             />
 
-            <main className="flex-1 flex flex-col relative h-full min-w-0">
+            <main className="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
                 {/* Header */}
-                <header className="sticky top-0 z-30 bg-surface-lowest/80 backdrop-blur-xl border-b border-surface-low px-6 py-3 flex items-center justify-between min-h-[56px]">
+                <header className="flex-shrink-0 z-30 bg-surface-lowest/80 backdrop-blur-xl border-b border-surface-low px-6 py-3 flex items-center justify-between min-h-[56px]">
                     <div className="flex items-center gap-2">
                         <div className="flex items-center gap-1.5 bg-surface-high py-1 px-3 rounded-full">
                             <span className={`w-1.5 h-1.5 rounded-full ${isLoading ? 'bg-primary animate-pulse' : 'bg-emerald-500'}`} />
@@ -103,7 +103,7 @@ export default function ChatPage({ initialQuery, onBack, isActive }) {
                 </header>
 
                 {/* Feed */}
-                <div className="flex-1 overflow-y-auto px-6 pt-6 pb-40 flex flex-col gap-8 w-full max-w-4xl mx-auto">
+                <div className="flex-1 overflow-y-auto px-6 pt-6 pb-6 flex flex-col gap-8 w-full max-w-4xl mx-auto">
                     {messages.length === 0 && !isLoading && (
                         <div className="flex flex-col items-center justify-center h-full text-center">
                             <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-4">

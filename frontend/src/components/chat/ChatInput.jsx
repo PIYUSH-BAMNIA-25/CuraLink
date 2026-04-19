@@ -30,50 +30,51 @@ export default function ChatInput({ onSend, isLoading, context }) {
     const canSend = input.trim().length > 0 && !isLoading
 
     return (
-        <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-surface-lowest via-surface-lowest to-transparent">
-            <div className="max-w-3xl mx-auto relative group">
-                <div className="absolute inset-0 bg-primary/5 rounded-2xl blur-xl group-focus-within:bg-primary/10 transition-colors duration-500 -z-10" />
+        <div className="sticky bottom-0 left-0 right-0 p-4 pb-3 bg-gradient-to-t from-surface-lowest via-surface-lowest/95 to-surface-lowest/0 z-20">
+            <div className="max-w-3xl mx-auto">
+                {/* ★ FIX: Context chips INSIDE the input container, not floating */}
+                <div className="bg-surface-highest rounded-2xl border border-outline-var/15 ghost-shadow gold-focus overflow-hidden">
+                    {/* Chips row */}
+                    {(disease || intent) && (
+                        <div className="flex flex-wrap gap-2 px-4 pt-3">
+                            {disease && (
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary text-[11px] font-body">
+                                    {disease}
+                                    <button onClick={() => setDisease('')} className="hover:text-on-surface text-primary/60 leading-none">×</button>
+                                </span>
+                            )}
+                            {intent && (
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-cont border border-outline-var/20 rounded-full text-tertiary text-[11px] font-body">
+                                    {intent.length > 25 ? intent.substring(0, 25) + '...' : intent}
+                                    <button onClick={() => setIntent('')} className="hover:text-on-surface text-tertiary/60 leading-none">×</button>
+                                </span>
+                            )}
+                        </div>
+                    )}
 
-                {/* Context chips */}
-                {(disease || intent) && (
-                    <div className="flex flex-wrap gap-2 mb-2">
-                        {disease && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary text-[11px] font-body">
-                                {disease}
-                                <button onClick={() => setDisease('')} className="hover:text-on-surface text-primary/60">×</button>
-                            </span>
-                        )}
-                        {intent && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-cont border border-outline-var/20 rounded-full text-tertiary text-[11px] font-body">
-                                {intent.length > 25 ? intent.substring(0, 25) + '...' : intent}
-                                <button onClick={() => setIntent('')} className="hover:text-on-surface text-tertiary/60">×</button>
-                            </span>
-                        )}
+                    {/* Input row */}
+                    <div className="flex items-end gap-2 p-2">
+                        <textarea
+                            ref={taRef}
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            onInput={handleResize}
+                            onKeyDown={handleKey}
+                            placeholder="Ask a follow-up question..."
+                            rows={1}
+                            disabled={isLoading}
+                            className="w-full bg-transparent border-none text-on-surface placeholder-tertiary focus:ring-0 resize-none font-body text-sm py-3 px-2 max-h-32 min-h-[44px] outline-none"
+                        />
+                        <button
+                            onClick={handleSend}
+                            disabled={!canSend}
+                            className={`p-2.5 bg-primary text-on-primary rounded-xl hover:bg-primary-dim transition-all duration-200 flex items-center justify-center self-end mb-0.5 disabled:opacity-30 disabled:cursor-not-allowed flex-shrink-0 ${canSend ? 'animate-gold-pulse' : ''}`}
+                        >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="12" y1="19" x2="12" y2="5" /><polyline points="5 12 12 5 19 12" />
+                            </svg>
+                        </button>
                     </div>
-                )}
-
-                {/* Input */}
-                <div className="bg-surface-highest rounded-2xl p-2 flex items-end gap-2 border border-outline-var/15 ghost-shadow relative z-10 transition-shadow duration-300 gold-focus">
-                    <textarea
-                        ref={taRef}
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onInput={handleResize}
-                        onKeyDown={handleKey}
-                        placeholder="Ask a follow-up question..."
-                        rows={1}
-                        disabled={isLoading}
-                        className="w-full bg-transparent border-none text-on-surface placeholder-tertiary focus:ring-0 resize-none font-body text-sm py-3 px-2 max-h-32 min-h-[44px] outline-none"
-                    />
-                    <button
-                        onClick={handleSend}
-                        disabled={!canSend}
-                        className={`p-2.5 bg-primary text-on-primary rounded-xl hover:bg-primary-dim transition-all duration-200 flex items-center justify-center self-end mb-0.5 disabled:opacity-30 disabled:cursor-not-allowed ${canSend ? 'animate-gold-pulse' : ''}`}
-                    >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="12" y1="19" x2="12" y2="5" /><polyline points="5 12 12 5 19 12" />
-                        </svg>
-                    </button>
                 </div>
                 <p className="text-center mt-2 text-[9px] font-body text-tertiary/40 uppercase tracking-widest">
                     Responses are generated by AI and should be verified
