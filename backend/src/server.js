@@ -10,20 +10,46 @@ const app = express();
 
 // ─── Security Middleware ───────────────────────────────
 app.use(helmet());
-app.use(morgan('dev'));
+
+// VULN-010: Only log in development
+if (process.env.NODE_ENV !== 'production') {
+    app.use(morgan('dev'));
+}
+
+// VULN-007: Strict CORS — require explicit FRONTEND_URL in production
+const corsOrigin = process.env.FRONTEND_URL || 'http://localhost:5173';
+if (process.env.NODE_ENV === 'production' && !process.env.FRONTEND_URL) {
+    console.error('⛔ FRONTEND_URL must be set in production!');
+    process.exit(1);
+}
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-    credentials: true
+    origin: corsOrigin,
+    credentials: true,
+    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type'],
 }));
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true }));
+
+// VULN-008: Reduced body limit from 10mb to 1mb
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 // ─── Rate Limiting ─────────────────────────────────────
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 100
+    max: 100,
+    standardHeaders: true,
+    legacyHeaders: false,
 });
 app.use('/api/', limiter);
+
+// Stricter rate limit on destructive actions (VULN-003)
+const deleteLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+app.use('/api/chat/history', deleteLimiter);
 
 // ─── Health Check ──────────────────────────────────────
 app.get('/health', (req, res) => {
@@ -42,12 +68,12 @@ app.use((req, res) => {
     res.status(404).json({ error: 'Route not found' });
 });
 
-// ─── Error Handler ─────────────────────────────────────
+// ─── Error Handler (VULN-006: no stack traces in production) ──
 app.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).json({
         error: 'Internal Server Error',
-        message: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
+        ...(process.env.NODE_ENV === 'development' && { message: err.message })
     });
 });
 

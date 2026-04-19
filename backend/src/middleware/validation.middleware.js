@@ -19,7 +19,6 @@ function handleValidationErrors(req, res, next) {
             details: errors.array().map((err) => ({
                 field: err.path,
                 message: err.msg,
-                value: err.value,
             })),
         });
     }

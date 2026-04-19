@@ -18,6 +18,13 @@ const {
 } = require('../utils/helpers');
 const CONSTANTS = require('../config/constants');
 
+/** Validate sessionId is a safe UUID format */
+const UUID_REGEX = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+function isValidSessionId(id) { return typeof id === 'string' && UUID_REGEX.test(id); }
+
+/** Strip HTML tags to prevent stored XSS */
+const sanitize = (str) => typeof str === 'string' ? str.replace(/<[^>]*>/g, '') : '';
+
 /**
  * POST /api/chat/message
  * Accepts a user message, fetches research, generates LLM response.
@@ -90,7 +97,7 @@ async function sendMessage(req, res) {
         // ─── Save to MongoDB ─────────────────────────────────
         conversation.messages.push({
             role: 'user',
-            content: message,
+            content: sanitize(message),
             timestamp: new Date(),
         });
         conversation.messages.push({
@@ -141,8 +148,8 @@ async function sendMessage(req, res) {
 async function getHistory(req, res) {
     try {
         const { sessionId } = req.params;
-        if (!sessionId) {
-            return res.status(400).json({ success: false, error: 'sessionId is required.' });
+        if (!sessionId || !isValidSessionId(sessionId)) {
+            return res.status(400).json({ success: false, error: 'Invalid sessionId format.' });
         }
 
         const conversation = await Conversation.findOne({ sessionId });
@@ -169,8 +176,8 @@ async function getHistory(req, res) {
 async function clearHistory(req, res) {
     try {
         const { sessionId } = req.params;
-        if (!sessionId) {
-            return res.status(400).json({ success: false, error: 'sessionId is required.' });
+        if (!sessionId || !isValidSessionId(sessionId)) {
+            return res.status(400).json({ success: false, error: 'Invalid sessionId format.' });
         }
 
         const result = await Conversation.deleteOne({ sessionId });
