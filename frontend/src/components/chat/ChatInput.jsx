@@ -13,7 +13,11 @@ export default function ChatInput({ onSend, isLoading, context }) {
 
     const handleSend = () => {
         if (!input.trim() || isLoading) return
-        onSend(input.trim(), disease.trim(), intent.trim())
+
+        // For follow-up: use the typed message as the new intent
+        const newIntent = input.trim()
+
+        onSend(input.trim(), disease.trim(), newIntent)
         setInput('')
         if (taRef.current) taRef.current.style.height = 'auto'
     }
